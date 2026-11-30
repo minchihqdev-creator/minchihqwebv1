@@ -19,7 +19,7 @@ const socials = [
   { label: 'Facebook', href: 'https://facebook.com/minchihq', Icon: Facebook },
   { label: 'Instagram', href: 'https://instagram.com/minchihq', Icon: Instagram },
   { label: 'LinkedIn', href: 'https://linkedin.com/company/minchihq', Icon: Linkedin },
-  { label: 'TikTok', href: 'https://tiktok.com/@minchihq', Icon: TikTokIcon },
+  { label: 'TikTok', href: 'https://tiktok.com/@minchihqlk', Icon: TikTokIcon },
   { label: 'YouTube', href: 'https://youtube.com/@minchihq', Icon: Youtube },
 ];
 
