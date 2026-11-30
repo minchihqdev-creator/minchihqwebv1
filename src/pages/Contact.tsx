@@ -141,15 +141,15 @@ export default function Contact() {
             {/* WhatsApp side panel */}
             <Reveal delay={2}>
               <div className="lg:sticky lg:top-28">
-                <div className="relative overflow-hidden rounded-3xl bg-[#075E54] p-8 border border-navy-100">
-                  <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[#25D366]/20 blur-2xl" />
-                  <div className="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-[#25D366]/10 blur-2xl" />
+                <div className="relative overflow-hidden rounded-3xl bg-navy-800 p-8 border border-navy-100">
+                  <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-brand-orange/20 blur-2xl" />
+                  <div className="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-brand-yellow/10 blur-2xl" />
 
                   <div className="relative">
                     <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
                       <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#25D366]" />
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-orange opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-orange" />
                       </span>
                       Usually replies within minutes
                     </div>
@@ -164,14 +164,14 @@ export default function Contact() {
                       <p className="text-sm text-navy-800 leading-relaxed">
                         Hi Minchi! I'd like to learn more about your solutions.
                       </p>
-                      <p className="mt-1 text-right text-[10px] text-navy-400">now <span className="inline-block align-middle text-[#25D366]">&#10003;&#10003;</span></p>
+                      <p className="mt-1 text-right text-[10px] text-navy-400">now <span className="inline-block align-middle text-brand-orange">&#10003;&#10003;</span></p>
                     </div>
 
                     <a
                       href={whatsappLink("Hi Minchi! I'd like to learn more about your solutions.")}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group mt-6 flex items-center justify-between gap-4 rounded-2xl bg-[#25D366] px-5 py-4 text-white transition-all duration-300 hover:shadow-[0_16px_40px_-12px_rgba(37,211,102,0.6)] hover:brightness-105"
+                      className="group mt-6 flex items-center justify-between gap-4 rounded-2xl gradient-brand px-5 py-4 text-white transition-all duration-300 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)] hover:brightness-105"
                     >
                       <span className="flex items-center gap-3">
                         <MessageCircle className="h-6 w-6" />
@@ -184,7 +184,7 @@ export default function Contact() {
                     </a>
 
                     <p className="mt-4 flex items-center gap-1.5 text-xs text-white/70">
-                      <Zap className="h-3.5 w-3.5 text-[#25D366]" />
+                      <Zap className="h-3.5 w-3.5 text-brand-yellow" />
                       No forms, no waiting — straight to a real person.
                     </p>
                   </div>
