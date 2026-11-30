@@ -10,7 +10,7 @@ const clientLogos = [
 'Baboo Ocean Café - Ahangama',
 'Breathe Collections - Habaraduwa',
 'Cactus - Ahangama',
-'COCO Kitchen - Unawatuna',
+'COCO Kitchen - Ahangama',
 'Cozy Corner - Unawatuna',
 'Crave - Ahangama',
 'Crust - Ahangama',
