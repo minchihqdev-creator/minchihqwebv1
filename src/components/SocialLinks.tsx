@@ -16,11 +16,11 @@ function TikTokIcon({ className }: { className?: string }) {
 }
 
 const socials = [
-  { label: 'Facebook', href: 'https://facebook.com/minchi', Icon: Facebook },
-  { label: 'Instagram', href: 'https://instagram.com/minchi', Icon: Instagram },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/minchi', Icon: Linkedin },
-  { label: 'TikTok', href: 'https://tiktok.com/@minchi', Icon: TikTokIcon },
-  { label: 'YouTube', href: 'https://youtube.com/@minchi', Icon: Youtube },
+  { label: 'Facebook', href: 'https://facebook.com/minchihq', Icon: Facebook },
+  { label: 'Instagram', href: 'https://instagram.com/minchihq', Icon: Instagram },
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/minchihq', Icon: Linkedin },
+  { label: 'TikTok', href: 'https://tiktok.com/@minchihq', Icon: TikTokIcon },
+  { label: 'YouTube', href: 'https://youtube.com/@minchihq', Icon: Youtube },
 ];
 
 export default function SocialLinks({
