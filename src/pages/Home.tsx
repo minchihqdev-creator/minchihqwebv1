@@ -8,6 +8,7 @@ const clientLogos = [
 'A2 Restaurant - Hikkaduwa',
 'Aliment Cafe - Galle Fort',
 'Baboo Ocean Café - Ahangama',
+'Breathe Collections - Habaraduwa',
 'Cactus - Ahangama',
 'COCO Kitchen - Unawatuna',
 'Cozy Corner - Unawatuna',
