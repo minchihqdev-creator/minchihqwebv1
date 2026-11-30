@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
+import SocialLinks from './SocialLinks';
 import { ArrowUpRight } from 'lucide-react';
 
 const columns = [
@@ -46,6 +47,7 @@ export default function Footer() {
             <p className="mt-6 font-display text-2xl font-semibold tracking-tightest">
               Business. <span className="gradient-brand-text">Refreshed.</span>
             </p>
+            <SocialLinks className="mt-8" />
           </div>
 
           {columns.map((col) => (

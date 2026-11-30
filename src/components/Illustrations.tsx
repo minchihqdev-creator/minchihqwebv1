@@ -956,28 +956,6 @@ export function AIIllustration({ className = '' }: { className?: string }) {
   );
 }
 
-/* ============================================================
-   CONTACT — a single envelope, drawn in hairlines
-   ============================================================ */
-export function ContactIllustration({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 400 280" className={className} fill="none" role="img" aria-label="Get in touch with Minchi">
-      <Defs />
-      <circle cx="200" cy="140" r="104" stroke="#15162A" strokeOpacity="0.06" strokeWidth="1" />
-      <g className="animate-float-slow">
-        <rect x="116" y="86" width="168" height="112" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
-        <path d="M126 98 l74 56 l74 -56" stroke={`url(#${G})`} strokeWidth="1.75" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      <circle cx="296" cy="88" r="12" fill="white" stroke={`url(#${G})`} strokeWidth="1.75" />
-      <circle cx="296" cy="88" r="4" fill={`url(#${G})`} />
-      <g transform="translate(92, 208)"><g className="animate-float-slow" style={{ animationDelay: '1s' }}>
-        <circle r="16" fill="#15162A" filter="url(#minchi-soft)" />
-        <path d="M-5.5 -1 l3.5 3.5 l7.5 -8" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      </g></g>
-    </svg>
-  );
-}
-
 /* ---- helper: SVG arc path ---- */
 function describeArc(cx: number, cy: number, r: number, startAngle: number, endAngle: number) {
   const start = polarToCartesian(cx, cy, r, endAngle);

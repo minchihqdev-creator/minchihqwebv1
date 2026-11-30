@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Check, Loader2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Loader2, MessageCircle, Zap } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
-import { ContactIllustration } from '../components/Illustrations';
+import { whatsappLink, WHATSAPP_DISPLAY } from '../components/SocialLinks';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -138,17 +138,56 @@ export default function Contact() {
               </div>
             </Reveal>
 
-            {/* Side illustration */}
+            {/* WhatsApp side panel */}
             <Reveal delay={2}>
               <div className="lg:sticky lg:top-28">
-                <div className="rounded-3xl bg-navy-50/50 p-8 border border-navy-100">
-                  <ContactIllustration className="w-full" />
-                  <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">
-                    Prefer to talk first? +94 777 640 240 WhatsApp
-                  </h3>
-                  <p className="mt-2 text-sm text-navy-500 leading-relaxed">
-                    Share a few details and our team will reach out to understand your business and recommend the right Minchi solution.
-                  </p>
+                <div className="relative overflow-hidden rounded-3xl bg-[#075E54] p-8 border border-navy-100">
+                  <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[#25D366]/20 blur-2xl" />
+                  <div className="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-[#25D366]/10 blur-2xl" />
+
+                  <div className="relative">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#25D366]" />
+                      </span>
+                      Usually replies within minutes
+                    </div>
+
+                    <h3 className="mt-5 font-display text-xl font-semibold text-white leading-snug">
+                      Prefer to talk first?
+                      <br />
+                      Chat with us on WhatsApp.
+                    </h3>
+
+                    <div className="mt-5 max-w-xs rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)]">
+                      <p className="text-sm text-navy-800 leading-relaxed">
+                        Hi Minchi! I'd like to learn more about your solutions.
+                      </p>
+                      <p className="mt-1 text-right text-[10px] text-navy-400">now <span className="inline-block align-middle text-[#25D366]">&#10003;&#10003;</span></p>
+                    </div>
+
+                    <a
+                      href={whatsappLink("Hi Minchi! I'd like to learn more about your solutions.")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-6 flex items-center justify-between gap-4 rounded-2xl bg-[#25D366] px-5 py-4 text-white transition-all duration-300 hover:shadow-[0_16px_40px_-12px_rgba(37,211,102,0.6)] hover:brightness-105"
+                    >
+                      <span className="flex items-center gap-3">
+                        <MessageCircle className="h-6 w-6" />
+                        <span>
+                          <span className="block font-display text-sm font-bold leading-tight">{WHATSAPP_DISPLAY}</span>
+                          <span className="block text-xs text-white/85">Tap to open WhatsApp</span>
+                        </span>
+                      </span>
+                      <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+
+                    <p className="mt-4 flex items-center gap-1.5 text-xs text-white/70">
+                      <Zap className="h-3.5 w-3.5 text-[#25D366]" />
+                      No forms, no waiting — straight to a real person.
+                    </p>
+                  </div>
                 </div>
                 <div className="mt-6 rounded-2xl bg-navy-800 p-6 text-white">
                   <p className="text-xs uppercase tracking-[0.18em] text-navy-300">Headquarters</p>
