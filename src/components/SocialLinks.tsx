@@ -1,6 +1,6 @@
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 
-export const WHATSAPP_NUMBER = '94777640246';
+export const WHATSAPP_NUMBER = '+94777640246';
 export const WHATSAPP_DISPLAY = '+94 777 640 246';
 
 export function whatsappLink(message: string) {
