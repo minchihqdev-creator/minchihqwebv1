@@ -9,6 +9,7 @@ const clientLogos = [
 'Aliment Cafe - Galle Fort',
 'Baboo Ocean Café - Ahangama',
 'Cactus - Ahangama',
+'COCO Kitchen - Unawatuna',
 'Cozy Corner - Unawatuna',
 'Crave - Ahangama',
 'Crust - Ahangama',
