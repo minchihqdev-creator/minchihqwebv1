@@ -31,6 +31,7 @@ const clientLogos = [
 'Mermaids Kitchen - Ahangama',
 'Roaming Retreat - Goviyapana',
 'Rollingpin Bakery - Ahangama',
+'Shans Star - Weligama',
 'Tap Bar - Grand Oriental Hotel',
 'Tapioca - Galle',
 'The Bus Stop - Ahangama',
