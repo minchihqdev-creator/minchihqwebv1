@@ -88,7 +88,9 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-xs text-navy-300">© {new Date().getFullYear()} Minchi. All rights reserved.</p>
+          <p className="text-xs text-navy-300">
+  © {new Date().getFullYear()}-{new Date().getFullYear() + 1} Minchi. All rights reserved.
+</p>
           <div className="flex items-center gap-2 text-xs text-navy-300">
             <span className="inline-block h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
             <span>Business. Refreshed.</span>
