@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Check } from 'lucide-react';
+import { ArrowRight, Sparkles, Check, MessagesSquare, Workflow, TrendingUp } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { BusinessCardIllustration, AppsCardIllustration, HeroNetworkIllustration, ProSupportIllustration, AICardIllustration } from '../components/Illustrations';
-import EcosystemDiagram from '@/components/EcosystemDiagram';
+import { BusinessCardIllustration, AppsCardIllustration, HeroNetworkIllustration, ProSupportIllustration, AICardIllustration, EcosystemHeroIllustration } from '../components/Illustrations';
 
 const clientLogos = [
 'A2 Restaurant - Hikkaduwa',
@@ -293,10 +292,65 @@ export default function Home() {
             <Reveal delay={2}>
               <div className="relative">
                 <div className="absolute inset-0 grid-bg opacity-40 rounded-3xl" aria-hidden />
-                <EcosystemDiagram />
+                <EcosystemHeroIllustration className="w-full" />
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ===== Numbers band ===== */}
+      <section className="relative pb-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <div className="grid gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100 sm:grid-cols-3">
+              {[
+                { value: '40+', label: 'cafes, hotels and shops run on Minchi every day' },
+                { value: '4', label: 'connected products — Business, Apps, Pro and AI' },
+                { value: '1', label: 'platform where all your business information lives' },
+              ].map((s) => (
+                <div key={s.value} className="bg-white px-8 py-10 text-center sm:text-left">
+                  <p className="font-display text-5xl font-bold tracking-tightest gradient-brand-text">{s.value}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{s.label}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ===== How it works ===== */}
+      <section className="relative py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid gap-10 lg:grid-cols-3">
+            {[
+              { icon: MessagesSquare, title: 'Tell us about your business', body: 'A short conversation about how you run things today — no technical knowledge needed.' },
+              { icon: Workflow, title: 'We set everything up', body: 'Our team connects your information sources and tailors Minchi to the way you work.' },
+              { icon: TrendingUp, title: 'Watch it come together', body: 'Your business information becomes organised, visible and ready to act on — every day.' },
+            ].map((step, i) => (
+              <Reveal key={step.title} delay={(i + 1) as 1 | 2 | 3}>
+                <div className="relative rounded-3xl bg-navy-50/50 border border-navy-100 p-8 transition-all duration-500 hover:bg-white hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]">
+                  <span className="absolute top-8 right-8 font-display text-5xl font-bold text-navy-800/5">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl gradient-brand">
+                    <step.icon className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{step.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={2}>
+            <div className="mt-10 text-center">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-navy-800 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700 hover:gap-3"
+              >
+                Start with a conversation
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -327,10 +381,10 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
               <Link
-                to="/pro"
+                to="/business"
                 className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:bg-white/5"
               >
-                Minchi Pro
+                Minchi Business
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
