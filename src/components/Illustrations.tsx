@@ -73,63 +73,61 @@ export function ProSupportIllustration({ className = '' }: { className?: string 
 
 /* ============================================================
    HERO NETWORK — Homepage hero, right side
-   Compact constellation: HQ, Business, Apps, Pro and AI
-   orbiting one Minchi hub, with a slow comet.
+   Clear ecosystem map: the Minchi hub at centre with a
+   "ONE PLATFORM" label, and four fully named pillar cards
+   (Business, Apps, Pro, AI) with their taglines, each
+   connected by a hairline with a travelling pulse.
    ============================================================ */
 export function HeroNetworkIllustration({ className = '' }: { className?: string }) {
-  const satellites = [
-    { x: 60, y: 60, label: 'AI', accent: false },
-    { x: 400, y: 50, label: 'Pro', accent: true },
-    { x: 235, y: 36, label: 'HQ', accent: true },
-    { x: 60, y: 260, label: 'Business', accent: true },
-    { x: 400, y: 270, label: 'Apps', accent: false },
+  const cx = 280;
+  const cy = 225;
+  const cards = [
+    { x: 30, y: 70, title: 'Minchi Business', sub: 'WE MANAGE YOUR INFORMATION', accent: true, side: 'left' as const },
+    { x: 530, y: 70, title: 'Minchi Apps', sub: 'YOU MANAGE YOUR BUSINESS', accent: false, side: 'right' as const },
+    { x: 30, y: 350, title: 'Minchi Pro', sub: 'FOR PROFESSIONALS', accent: true, side: 'left' as const },
+    { x: 530, y: 350, title: 'Minchi AI', sub: 'ASK YOUR BUSINESS', accent: false, side: 'right' as const },
   ];
-  const cx = 235;
-  const cy = 165;
 
   return (
-    <svg viewBox="0 0 470 330" className={className} fill="none" role="img" aria-label="Businesses, professionals and AI connected through the Minchi platform">
+    <svg viewBox="0 0 560 440" className={className} fill="none" role="img" aria-label="Minchi Business, Apps, Pro and AI connected through one Minchi platform">
       <Defs />
 
-      {/* halo + rings */}
-      <circle cx={cx} cy={cy} r="60" fill={`url(#${G})`} opacity="0.08" className="animate-pulse-soft" />
-      <circle cx={cx} cy={cy} r="128" stroke="#15162A" strokeOpacity="0.06" strokeWidth="1" />
-      <circle cx={cx} cy={cy} r="98" stroke="#15162A" strokeOpacity="0.04" strokeWidth="1" />
+      {/* halo + ring */}
+      <circle cx={cx} cy={cy} r="72" fill={`url(#${G})`} opacity="0.08" className="animate-pulse-soft" />
+      <circle cx={cx} cy={cy} r="120" stroke="#15162A" strokeOpacity="0.06" strokeWidth="1" />
 
-      {/* slow comet */}
+      {/* slow comet on the ring */}
       <g style={{ transformOrigin: `${cx}px ${cy}px` }} className="animate-spin-slow">
-        <path d={describeArc(cx, cy, 128, -36, 36)} stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+        <path d={describeArc(cx, cy, 120, -32, 32)} stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" opacity="0.5" />
       </g>
 
-      {/* hairlines */}
-      {satellites.map((s, i) => (
-        <line key={`l${i}`} x1={s.x} y1={s.y} x2={cx} y2={cy} stroke="#15162A" strokeOpacity="0.07" strokeWidth="1" />
-      ))}
-
-      {/* travelling pulses */}
-      {satellites.map((s, i) => (
-        <line
-          key={`p${i}`}
-          x1={s.x} y1={s.y} x2={cx} y2={cy}
-          stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round"
-          strokeDasharray="10 140" className="animate-flow-comet"
-          style={{ animationDelay: `${i * 0.9}s` }}
-        />
-      ))}
-
-      {/* satellites */}
-      {satellites.map((s, i) => (
-        <g key={`s${i}`} transform={`translate(${s.x}, ${s.y})`}>
-          <rect x="-52" y="-15" width="104" height="30" rx="15" fill="white" stroke={s.accent ? `url(#${G})` : '#15162A'} strokeOpacity={s.accent ? 0.4 : 0.12} strokeWidth="1.25" filter="url(#minchi-soft)" />
-          <circle cx="-34" cy="0" r="4" fill={s.accent ? `url(#${G})` : '#15162A'} fillOpacity={s.accent ? 1 : 0.25} />
-          <text x="-22" y="4" fill="#2E3454" style={{ fontSize: '10.5px', fontWeight: 600, fontFamily: fontBody }}>{s.label}</text>
-        </g>
-      ))}
+      {/* connection hairlines + travelling pulses */}
+      {cards.map((c, i) => {
+        const startX = c.side === 'left' ? c.x + 176 : c.x - 176;
+        const endX = c.side === 'left' ? cx - 74 : cx + 74;
+        return (
+          <g key={`c${i}`}>
+            <path d={`M ${startX} ${c.y} C ${cx} ${c.y}, ${endX - (c.side === 'left' ? 30 : -30)} ${cy}, ${endX} ${cy}`} stroke="#15162A" strokeOpacity="0.09" strokeWidth="1.25" fill="none" />
+            <path d={`M ${startX} ${c.y} C ${cx} ${c.y}, ${endX - (c.side === 'left' ? 30 : -30)} ${cy}, ${endX} ${cy}`} stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="12 220" className="animate-flow-comet" style={{ animationDelay: `${i * 1.1}s` }} fill="none" />
+          </g>
+        );
+      })}
 
       {/* hub */}
-      <circle cx={cx} cy={cy} r="42" fill="#15162A" filter="url(#minchi-soft)" />
-      <circle cx={cx} cy={cy} r="50" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />
-      <image href="/Minchi_Logo.png" x={cx - 20} y={cy - 20} width="40" height="40" preserveAspectRatio="xMidYMid meet" />
+      <circle cx={cx} cy={cy} r="54" fill="#15162A" filter="url(#minchi-soft)" />
+      <circle cx={cx} cy={cy} r="62" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />
+      <image href="/Minchi_Logo.png" x={cx - 24} y={cy - 24} width="48" height="48" preserveAspectRatio="xMidYMid meet" />
+      <text x={cx} y={cy + 88} textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.22em', fontFamily: fontBody }}>ONE PLATFORM</text>
+
+      {/* pillar cards */}
+      {cards.map((c, i) => (
+        <g key={`p${i}`} transform={`translate(${c.x}, ${c.y})`}>
+          <rect x={c.side === 'left' ? 0 : -176} y="-28" width="176" height="56" rx="16" fill="white" stroke={c.accent ? `url(#${G})` : '#15162A'} strokeOpacity={c.accent ? 0.45 : 0.14} strokeWidth="1.25" filter="url(#minchi-soft)" />
+          <circle cx={c.side === 'left' ? 22 : -154} cy="0" r="5" fill={c.accent ? `url(#${G})` : '#15162A'} fillOpacity={c.accent ? 1 : 0.25} />
+          <text x={c.side === 'left' ? 40 : -136} y="-2" fill="#2E3454" style={{ fontSize: '12.5px', fontWeight: 700, fontFamily: fontDisplay }}>{c.title}</text>
+          <text x={c.side === 'left' ? 40 : -136} y="15" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 600, letterSpacing: '0.12em', fontFamily: fontBody }}>{c.sub}</text>
+        </g>
+      ))}
     </svg>
   );
 }
