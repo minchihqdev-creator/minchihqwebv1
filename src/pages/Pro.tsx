@@ -50,7 +50,7 @@ export default function Pro() {
         cta={{ label: 'Partner With Us', to: '/contact' }}
       >
         <Reveal delay={4}>
-          <div className="mt-14 max-w-3xl">
+          <div className="mt-0 max-w-none">
             <ProWorkflowIllustration className="w-full" />
           </div>
         </Reveal>

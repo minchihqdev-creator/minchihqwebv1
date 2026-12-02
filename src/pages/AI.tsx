@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, BarChart3, MessageSquare, Users, Briefcase, Building2, Sparkles, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -37,6 +38,63 @@ const chatExamples = [
   { q: 'What are our top expense categories?', a: 'Your top three expense categories this quarter are inventory purchases, staff wages, and rent.' },
 ];
 
+function ChatDemo() {
+  const [visible, setVisible] = useState(0);
+  const total = chatExamples.length * 2;
+
+  useEffect(() => {
+    if (visible < total) {
+      const t = setTimeout(() => setVisible((v) => v + 1), visible % 2 === 0 ? 1500 : 2100);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => setVisible(0), 3400);
+    return () => clearTimeout(t);
+  }, [visible, total]);
+
+  const nextIsAnswer = visible < total && visible % 2 === 1;
+
+  return (
+    <div className="space-y-4">
+      {chatExamples.map((ex, i) => {
+        const qIndex = i * 2;
+        const aIndex = i * 2 + 1;
+        return (
+          <div key={i} className="space-y-3">
+            {visible > qIndex && (
+              <div className="flex justify-end animate-chat-in">
+                <div className="max-w-[80%] rounded-2xl rounded-tr-sm bg-white/10 px-4 py-3 text-sm text-white">
+                  {ex.q}
+                </div>
+              </div>
+            )}
+            {visible > aIndex && (
+              <div className="flex justify-start animate-chat-in">
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-sm text-navy-700">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-md gradient-brand mr-1.5 align-middle">
+                    <Sparkles className="h-3 w-3 text-white" />
+                  </span>
+                  {ex.a}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+      {nextIsAnswer && (
+        <div className="flex justify-start">
+          <div className="rounded-2xl rounded-tl-sm bg-white px-4 py-3">
+            <span className="inline-flex items-center gap-1">
+              {[0, 1, 2].map((d) => (
+                <span key={d} className="h-1.5 w-1.5 rounded-full bg-navy-300 animate-pulse-soft" style={{ animationDelay: `${d * 0.25}s` }} />
+              ))}
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AI() {
   return (
     <>
@@ -47,7 +105,7 @@ export default function AI() {
         cta={{ label: 'Talk to Our Team', to: '/contact' }}
       >
         <Reveal delay={4}>
-          <div className="mt-14 max-w-xl">
+          <div className="mt-0 max-w-none">
             <AIIllustration className="w-full" />
           </div>
         </Reveal>
@@ -116,7 +174,7 @@ export default function AI() {
             <Reveal delay={2}>
               <div className="rounded-3xl bg-navy-800 p-6 lg:p-8 relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
-                <div className="relative space-y-4">
+                <div className="relative">
                   <div className="flex items-center gap-2 pb-4 border-b border-white/10">
                     <MessageSquare className="h-5 w-5 text-brand-orange" />
                     <span className="text-sm font-semibold text-white">Minchi AI</span>
@@ -125,23 +183,7 @@ export default function AI() {
                       Connected to your data
                     </span>
                   </div>
-                  {chatExamples.map((ex, i) => (
-                    <div key={i} className="space-y-3">
-                      <div className="flex justify-end">
-                        <div className="max-w-[80%] rounded-2xl rounded-tr-sm bg-white/10 px-4 py-3 text-sm text-white">
-                          {ex.q}
-                        </div>
-                      </div>
-                      <div className="flex justify-start">
-                        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-sm text-navy-700">
-                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-md gradient-brand mr-1.5 align-middle">
-                            <Sparkles className="h-3 w-3 text-white" />
-                          </span>
-                          {ex.a}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                  <ChatDemo />
                 </div>
               </div>
             </Reveal>

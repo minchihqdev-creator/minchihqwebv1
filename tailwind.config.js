@@ -45,6 +45,8 @@ export default {
         'draw': 'draw 2.5s ease-in-out forwards',
         'orbit': 'orbit 20s linear infinite',
         'orbit-reverse': 'orbit-reverse 25s linear infinite',
+        'stage-wave': 'stage-wave 3.2s ease-in-out infinite',
+        'chat-in': 'chat-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
       keyframes: {
         'flow-dash': {
@@ -103,6 +105,14 @@ export default {
         'orbit-reverse': {
           '0%': { transform: 'rotate(360deg) translateX(var(--orbit-r, 120px)) rotate(-360deg)' },
           '100%': { transform: 'rotate(0deg) translateX(var(--orbit-r, 120px)) rotate(0deg)' },
+        },
+        'stage-wave': {
+          '0%, 30%, 100%': { transform: 'translateY(0)' },
+          '10%': { transform: 'translateY(-8px)' },
+        },
+        'chat-in': {
+          '0%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
       },
     },

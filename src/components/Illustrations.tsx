@@ -259,10 +259,12 @@ export function ProcessFourStage({ className = '' }: { className?: string }) {
         const active = i === 0;
         return (
           <g key={s.num} transform={`translate(${x}, ${y})`}>
-            <circle r="30" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
-            {active && <circle r="36" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />}
-            <text textAnchor="middle" y="6" fill={active ? '#FF5C1A' : '#15162A'} style={{ fontSize: '15px', fontWeight: 700, fontFamily: fontDisplay }}>{s.num}</text>
-            <text textAnchor="middle" y="62" fill="#4A5079" style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.01em', fontFamily: fontDisplay }}>{s.label}</text>
+            <g className="animate-stage-wave" style={{ animationDelay: `${i * 0.8}s` }}>
+              <circle r="30" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
+              {active && <circle r="36" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />}
+              <text textAnchor="middle" y="6" fill={active ? '#FF5C1A' : '#15162A'} style={{ fontSize: '15px', fontWeight: 700, fontFamily: fontDisplay }}>{s.num}</text>
+              <text textAnchor="middle" y="62" fill="#4A5079" style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.01em', fontFamily: fontDisplay }}>{s.label}</text>
+            </g>
           </g>
         );
       })}
@@ -397,7 +399,7 @@ export function BusinessEcosystemWorkflow({ className = '' }: { className?: stri
           <line x1="4" y1="14" x2="10" y2="14" stroke="#15162A" strokeOpacity="0.2" strokeWidth="1" />
         </g>
         <text x="42" y="20" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Physical records</text>
-        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.1em', fontFamily: fontBody }}>INVOICES, RECEIPTS, BILLS</text>
+        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 500, letterSpacing: '0.06em', fontFamily: fontBody }}>INVOICES · RECEIPTS · BILLS</text>
       </g>
 
       {/* connected apps node */}
@@ -411,7 +413,7 @@ export function BusinessEcosystemWorkflow({ className = '' }: { className?: stri
           <rect x="11" y="11" width="7" height="7" rx="2" fill={`url(#${G})`} opacity="0.5" />
         </g>
         <text x="42" y="20" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Connected apps</text>
-        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.1em', fontFamily: fontBody }}>POS, SALES, STOCK</text>
+        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 500, letterSpacing: '0.06em', fontFamily: fontBody }}>POS · SALES · STOCK</text>
       </g>
 
       {/* upload label */}
@@ -451,7 +453,7 @@ export function BusinessEcosystemWorkflow({ className = '' }: { className?: stri
       <path d={`M${hubCx + 70} ${hubCy + 24} C 440 ${hubCy + 48}, 500 ${hubCy + 48}, 560 ${hubCy + 24}`} stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="12 220" className="animate-flow-comet" style={{ animationDelay: '1.8s' }} fill="none" />
 
       {/* ---- RIGHT: Owners & decision makers ---- */}
-      <text x="620" y="30" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.18em', fontFamily: fontBody }}>OWNERS &amp; DECISION MAKERS</text>
+      <text x="620" y="30" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '0.14em', fontFamily: fontBody }}>OWNERS &amp; DECISION MAKERS</text>
 
       {/* analyse / charts node */}
       <g transform="translate(560, 58)">
@@ -460,7 +462,7 @@ export function BusinessEcosystemWorkflow({ className = '' }: { className?: stri
         <rect x="12" y="12" width="58" height="32" rx="6" fill="#15162A" fillOpacity="0.03" />
         <path d="M18 38 L28 30 L38 34 L48 22 L58 28 L66 18" stroke={`url(#${G})`} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         <text x="78" y="24" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Analyse data</text>
-        <text x="78" y="38" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.1em', fontFamily: fontBody }}>REPORTS &amp; DASHBOARDS</text>
+        <text x="78" y="38" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 500, letterSpacing: '0.06em', fontFamily: fontBody }}>REPORTS · DASHBOARDS</text>
       </g>
 
       {/* AI chat node */}
@@ -474,7 +476,7 @@ export function BusinessEcosystemWorkflow({ className = '' }: { className?: stri
           <circle cx="26" cy="13" r="2.5" fill={`url(#${G})`} opacity="0.3" />
         </g>
         <text x="54" y="24" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>AI chat</text>
-        <text x="54" y="38" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.1em', fontFamily: fontBody }}>ASK. DECIDE. ACT.</text>
+        <text x="54" y="38" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 500, letterSpacing: '0.06em', fontFamily: fontBody }}>ASK · DECIDE · ACT</text>
       </g>
 
       {/* decide label */}
@@ -694,7 +696,7 @@ export function ProWorkflowIllustration({ className = '' }: { className?: string
           <path d="M2 22 a8 8 0 0 1 16 0" fill={`url(#${G})`} opacity="0.5" />
         </g>
         <text x="42" y="20" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Accountant</text>
-        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.1em', fontFamily: fontBody }}>AUDITOR, ADVISOR</text>
+        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 500, letterSpacing: '0.06em', fontFamily: fontBody }}>AUDITOR · ADVISOR</text>
       </g>
 
       <g transform="translate(55, 130)">
@@ -726,7 +728,7 @@ export function ProWorkflowIllustration({ className = '' }: { className?: string
       <path d={`M${hubCx + 66} ${hubCy} C 440 ${hubCy}, 500 130, 560 130`} stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="12 220" className="animate-flow-comet" style={{ animationDelay: '1s' }} fill="none" />
 
       {/* ---- RIGHT: Professional services output ---- */}
-      <text x="620" y="30" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.18em', fontFamily: fontBody }}>DELIVER SERVICES</text>
+      <text x="620" y="30" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '0.14em', fontFamily: fontBody }}>DELIVER SERVICES</text>
 
       {/* reports / audit node */}
       <g transform="translate(560, 58)">
@@ -739,7 +741,7 @@ export function ProWorkflowIllustration({ className = '' }: { className?: string
           <rect x="4" y="14" width="7" height="2" rx="1" fill="#15162A" fillOpacity="0.15" />
         </g>
         <text x="42" y="20" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Reports &amp; audit</text>
-        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.1em', fontFamily: fontBody }}>FILINGS, COMPLIANCE</text>
+        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 500, letterSpacing: '0.06em', fontFamily: fontBody }}>FILINGS · COMPLIANCE</text>
       </g>
 
       {/* advisory node */}
@@ -752,7 +754,7 @@ export function ProWorkflowIllustration({ className = '' }: { className?: string
           <rect x="6" y="16" width="6" height="3" rx="1.5" fill="#15162A" fillOpacity="0.2" />
         </g>
         <text x="42" y="20" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Advisory</text>
-        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.1em', fontFamily: fontBody }}>STRATEGY, PLANNING</text>
+        <text x="42" y="34" fill="#9BA1BA" style={{ fontSize: '7px', fontWeight: 500, letterSpacing: '0.06em', fontFamily: fontBody }}>STRATEGY · PLANNING</text>
       </g>
 
       {/* leverage label */}
