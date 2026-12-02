@@ -6,19 +6,19 @@ import { DeviceMockup } from '../components/Illustrations';
 import type { ReactNode } from 'react';
 
 const modules = [
-  { name: 'Foods', desc: 'Restaurant and cafe point of sale with real-time sales tracking.' },
-  { name: 'Sales', desc: 'Manage sales orders, customers and transactions across channels.' },
-  { name: 'Stock', desc: 'Track inventory, stock movements and warehouse levels live.' },
-  { name: 'Bills', desc: 'Record and manage supplier bills, expenses and payment cycles.' },
-  { name: 'Staff', desc: 'Manage employees, shifts, attendance and staff-related records.' },
-  { name: 'Stays', desc: 'Handle bookings, rooms and guest operations for hospitality.' },
-  { name: 'Events', desc: 'Plan, schedule and manage events and associated operations.' },
-  { name: 'Assets', desc: 'Track business assets, depreciation and operational equipment.' },
+  { name: 'Foods', desc: 'Restaurant and cafe point of sale with real-time sales tracking.', platforms: ['Android Live', 'iOS coming soon'] },
+  { name: 'Sales', desc: 'Manage sales orders, customers and transactions across channels.', platforms: ['Web Live', 'Android coming soon', 'iOS coming soon'] },
+  { name: 'Stock', desc: 'Track inventory, stock movements and warehouse levels live.', platforms: ['Web Live', 'Android coming soon', 'iOS coming soon'] },
+  { name: 'Bills', desc: 'Record and manage supplier bills, expenses and payment cycles.', platforms: ['Web Live', 'Android coming soon', 'iOS coming soon'] },
+  { name: 'Staff', desc: 'Manage employees, shifts, attendance and staff-related records.', platforms: ['Web Live', 'Android Live', 'iOS coming soon'] },
+  { name: 'Stays', desc: 'Handle bookings, rooms and guest operations for hospitality.', platforms: ['Web coming soon', 'Android coming soon', 'iOS coming soon'] },
+  { name: 'Events', desc: 'Plan, schedule and manage events and associated operations.', platforms: ['Web coming soon', 'Android coming soon', 'iOS coming soon'] },
+  { name: 'Assets', desc: 'Track business assets, depreciation and operational equipment.', platforms: ['Web coming soon', 'Android coming soon', 'iOS coming soon'] }, 
 ];
 
 /* Each module gets a clean, uniform mini-UI: a header bar, one focal
    element, and a single gradient accent. Consistent padding & spacing. */
-function ModuleCard({ name, desc, index }: { name: string; desc: string; index: number }) {
+function ModuleCard({ name, desc, platforms, index }: { name: string; desc: string; platforms: string[]; index: number }) {
   return (
     <div className="group h-full rounded-3xl bg-white border border-navy-100 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1 hover:border-navy-200">
       <div className="relative h-36 bg-navy-50/40 border-b border-navy-100 overflow-hidden flex items-center justify-center">
@@ -28,6 +28,20 @@ function ModuleCard({ name, desc, index }: { name: string; desc: string; index: 
       <div className="p-6">
         <h3 className="font-display text-lg font-semibold text-navy-800">{name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-navy-500">{desc}</p>
+        <div className="mt-5 space-y-2 border-t border-navy-100 pt-4">
+          {platforms.map((platform) => {
+            const live = platform.endsWith('Live');
+            return (
+              <div key={platform} className="flex items-center justify-between gap-3 text-xs">
+                <span className="text-navy-500">{platform.split(' ')[0]}</span>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold ${live ? 'bg-brand-orange/10 text-brand-orange' : 'bg-navy-50 text-navy-400'}`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-brand-orange' : 'bg-navy-300'}`} />
+                  {live ? 'Live' : 'Coming soon'}
+                </span>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -176,7 +190,7 @@ export default function Apps() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {modules.map((m, i) => (
               <Reveal key={m.name} delay={((i % 4) + 1) as 1 | 2 | 3 | 4 | 5}>
-                <ModuleCard name={m.name} desc={m.desc} index={i} />
+                <ModuleCard name={m.name} desc={m.desc} platforms={m.platforms} index={i} />
               </Reveal>
             ))}
           </div>

@@ -32,8 +32,8 @@ const teamGroups = [
   },
   {
     icon: Handshake,
-    name: 'Professional network',
-    desc: 'Accountants, auditors, tax consultants, HR consultants and lawyers who collaborate with Minchi — extending our reach into every professional discipline.',
+    name: 'Support team',
+    desc: 'People who help businesses and professionals get the most from Minchi — guiding setup, questions and ongoing collaboration.',
   },
 ];
 
@@ -66,11 +66,20 @@ const managementTeam = [
     bio: 'Oversees the technology platform and AI capabilities — the systems that collect, process and organise business information at scale.',
   },
   {
-    name: 'Head of Partnerships',
-    role: 'Professional Network',
-    icon: 'handshake',
-    bio: 'Builds and nurtures the network of accountants, auditors, consultants and advisors who collaborate with Minchi and its businesses.',
+    name: 'Support lead',
+    role: 'Customer Support',
+    icon: 'users',
+    bio: 'Helps businesses and professionals get clear answers, practical guidance and a smooth experience with Minchi.',
   },
+];
+
+const professionalGroups = [
+  { name: 'Accountants', body: 'Work from organised financial records and clear operational information.' },
+  { name: 'Auditors', body: 'Find audit-ready documentation and reliable trails without chasing records.' },
+  { name: 'Tax consultants', body: 'Use structured business information for filings, reviews and planning.' },
+  { name: 'HR consultants', body: 'Support people operations with organised staff and attendance information.' },
+  { name: 'Lawyers', body: 'Access business documents and records prepared for professional work.' },
+  { name: 'Business advisors', body: 'Turn dependable operational reports into confident advice.' },
 ];
 
 export default function About() {
@@ -82,7 +91,7 @@ export default function About() {
         subtitle="Minchi combines technology and professional services to help businesses manage information and operations more effectively."
       >
         <Reveal delay={4}>
-          <div className="mt-12 max-w-xl">
+          <div className="mt-0 max-w-none">
             <AboutIllustration className="w-full" />
           </div>
         </Reveal>
@@ -183,7 +192,7 @@ export default function About() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {managementTeam.map((m, i) => (
               <Reveal key={m.name} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                 <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
@@ -218,7 +227,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={2}>
               <p className="mt-5 text-lg text-navy-500">
-                Minchi is delivered by three groups working as one — technology, operations and a professional network.
+                Minchi is delivered by three groups working as one — technology, operations and a support team.
               </p>
             </Reveal>
           </div>
@@ -232,6 +241,42 @@ export default function About() {
                   </div>
                   <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{t.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-navy-500">{t.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Professional network */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Professional network</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                Every professional who helps a business move forward.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-5 max-w-2xl text-lg text-navy-500 leading-relaxed">
+                Minchi gives professionals a clearer information layer for the businesses they serve — organised, scoped and ready for better work.
+              </p>
+            </Reveal>
+          </div>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {professionalGroups.map((group, i) => (
+              <Reveal key={group.name} delay={((i % 3) + 1) as 1 | 2 | 3}>
+                <div className="group h-full rounded-3xl border border-navy-100 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-orange/30 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy-50 group-hover:bg-navy-800 transition-colors duration-300">
+                      <LineChart className="h-4 w-4 text-brand-orange" />
+                    </span>
+                    <h3 className="font-display text-lg font-semibold text-navy-800">{group.name}</h3>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-navy-500">{group.body}</p>
                 </div>
               </Reveal>
             ))}

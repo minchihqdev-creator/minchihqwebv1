@@ -45,7 +45,7 @@ export default function Business() {
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
         <Reveal delay={4}>
-          <div className="mt-14 max-w-4xl">
+          <div className="mt-0 max-w-none">
             <BusinessEcosystemWorkflow className="w-full" />
           </div>
         </Reveal>

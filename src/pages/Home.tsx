@@ -192,7 +192,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-brand">
-                    <img src="/Minchi_Logo.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
+                    <img src="/Minchi_Pro.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
                   </span>
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Pro</span>
                 </div>
@@ -227,7 +227,7 @@ export default function Home() {
                 <div>
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-brand">
-                      <img src="/Minchi_Logo.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
+                      <img src="/Minchi_AI.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi AI</span>
                   </div>
