@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Users, Briefcase, LineChart } from 'lucide-react';
+import { ArrowRight, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Briefcase, LineChart } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import { AboutIllustration } from '../components/Illustrations';
@@ -64,12 +64,6 @@ const managementTeam = [
     role: 'Chief Information Officer',
     icon: 'cpu',
     bio: 'Oversees the technology platform and AI capabilities — the systems that collect, process and organise business information at scale.',
-  },
-  {
-    name: 'Support lead',
-    role: 'Customer Support',
-    icon: 'users',
-    bio: 'Helps businesses and professionals get clear answers, practical guidance and a smooth experience with Minchi.',
   },
 ];
 
@@ -200,7 +194,6 @@ export default function About() {
                     {m.icon === 'crown' && <Crown className="h-8 w-8 text-brand-orange transition-colors duration-300" />}
                     {m.icon === 'compass' && <Compass className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
                     {m.icon === 'cpu' && <Cpu className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
-                    {m.icon === 'users' && <Users className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
                     {m.icon === 'handshake' && <Handshake className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
                   </div>
                   <h3 className="font-display text-lg font-semibold text-navy-800">{m.name}</h3>

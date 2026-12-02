@@ -157,12 +157,12 @@ export default function Apps() {
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
         <Reveal delay={4}>
-          <p className="mt-6 max-w-2xl text-navy-500">
+          <p className="max-w-2xl text-lg leading-relaxed text-navy-500">
             Minchi Apps is designed for businesses that want to manage their own operations and access real-time information as data is updated.
           </p>
         </Reveal>
         <Reveal delay={5}>
-          <div className="mt-12 max-w-2xl">
+          <div className="mt-12">
             <DeviceMockup className="w-full" />
           </div>
         </Reveal>
