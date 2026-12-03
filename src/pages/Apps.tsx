@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Wallet, ArrowDownLeft, ArrowUpRight, Landmark, Users, Receipt, Banknote, TrendingUp } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import { DeviceMockup } from '../components/Illustrations';
@@ -163,6 +163,81 @@ export default function Apps() {
         </Reveal>
       </PageHero>
 
+      {/* ===== Finance — core module ===== */}
+      <section className="relative pt-20 lg:pt-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl bg-navy-800 p-8 lg:p-12">
+              <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
+              <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-10 blur-3xl gradient-brand animate-gradient-shift" aria-hidden />
+              <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-yellow opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-yellow" />
+                      </span>
+                      Core module
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-brand-yellow/10 px-3.5 py-1.5 text-[11px] font-semibold text-brand-yellow">
+                      Under development
+                    </span>
+                  </div>
+                  <div className="mt-6 flex items-center gap-3">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl gradient-brand">
+                      <Wallet className="h-6 w-6 text-white" />
+                    </span>
+                    <h2 className="font-display text-3xl lg:text-4xl font-bold tracking-tightest text-white">
+                      Minchi Finance.
+                    </h2>
+                  </div>
+                  <p className="mt-4 font-display text-xl font-semibold gradient-brand-text">
+                    Understand your business finances — no accountant needed.
+                  </p>
+                  <p className="mt-4 max-w-lg text-sm lg:text-base leading-relaxed text-navy-200">
+                    One central place where all your money comes together. Finance automatically collects what you earn, spend, owe and hold — from every other Minchi module — and turns it into a picture any business owner can read at a glance.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {['Web', 'Android', 'iOS'].map((p) => (
+                      <span key={p} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs text-navy-200">
+                        <span className="h-1.5 w-1.5 rounded-full bg-navy-300" />
+                        {p} · under development
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* money snapshot preview */}
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {[
+                    { icon: ArrowDownLeft, label: 'Money Earned', value: 'LKR 1.2M' },
+                    { icon: ArrowUpRight, label: 'Money Spent', value: 'LKR 860K' },
+                    { icon: TrendingUp, label: 'Money Left', value: 'LKR 340K' },
+                    { icon: Users, label: 'Customers Owe You', value: 'LKR 96K' },
+                    { icon: Receipt, label: 'You Owe Others', value: 'LKR 54K' },
+                    { icon: Landmark, label: 'Cash & Banks', value: 'LKR 712K' },
+                  ].map((c, i) => (
+                    <div key={c.label} className="rounded-2xl bg-white/5 border border-white/10 p-4 transition-colors duration-300 hover:bg-white/10">
+                      <c.icon className="h-4 w-4 text-brand-yellow" />
+                      <p className="mt-2.5 font-display text-base font-bold text-white">{c.value}</p>
+                      <p className="mt-1 text-[11px] leading-snug text-navy-300">{c.label}</p>
+                      <span className="mt-2 block h-1 w-8 rounded-full gradient-brand animate-pulse-soft" style={{ animationDelay: `${i * 0.4}s` }} />
+                    </div>
+                  ))}
+                  <div className="col-span-2 sm:col-span-3 rounded-2xl bg-white/5 border border-white/10 p-4 flex items-center gap-3">
+                    <Banknote className="h-4 w-4 shrink-0 text-brand-yellow" />
+                    <p className="text-xs leading-snug text-navy-200">
+                      Collected automatically from Foods, Sales, Stock, Staff, Bills, Stays and Events — no double entry.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ===== Modules ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -177,7 +252,7 @@ export default function Apps() {
             </Reveal>
             <Reveal delay={2}>
               <p className="mt-5 text-lg text-navy-500">
-                Eight connected modules covering the full spectrum of business operations — from point of sale to assets.
+                Eight connected modules covering the full spectrum of business operations — every one of them feeding the core Finance module.
               </p>
             </Reveal>
           </div>

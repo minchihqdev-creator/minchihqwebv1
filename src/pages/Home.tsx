@@ -268,7 +268,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={2}>
                 <p className="mt-6 text-lg text-navy-500 leading-relaxed max-w-lg">
-                  Minchi Business connects staff and management with their professional network. Minchi Apps gives teams the supporting tools. Minchi Pro brings professionals to businesses. Minchi AI turns organised data into intelligent answers. Everything flows through one platform.
+                  Minchi Business connects staff and management with their professional network. Minchi Apps gives teams the supporting tools, with Minchi Finance at the centre turning every sale, bill and payment into one clear money picture. Minchi Pro brings professionals to businesses. Minchi AI turns organised data into intelligent answers. Everything flows through one platform.
                 </p>
               </Reveal>
               <Reveal delay={3}>
@@ -276,6 +276,7 @@ export default function Home() {
                   {[
                     'Minchi Business — connects staff, management and professionals',
                     'Minchi Apps — POS, sales, stock, staff and more, run by your team',
+                    'Minchi Finance — the core: every rupee earned, spent, owed and held, in one place (under development)',
                     'Minchi Pro — professionals collaborating with and supporting businesses',
                     'Minchi AI — intelligent analysis on top of organised business data',
                   ].map((item) => (
