@@ -8,11 +8,13 @@ type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 const interestOptions = ['Minchi Business', 'Minchi Apps', 'Minchi Pro', 'Not sure'] as const;
 
+const CONTACT_EMAIL = 'minchihq@gmail.com';
+
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const [interest, setInterest] = useState<string>('Minchi Business');
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('submitting');
     const form = e.currentTarget;
@@ -24,14 +26,23 @@ export default function Contact() {
       phone: data.get('phone'),
       interest: data.get('interest'),
       message: data.get('message'),
+      _subject: 'New contact form message — minchihq.com',
+      _template: 'table',
+      _captcha: 'false',
     };
-    // Simulated submission — preserves form structure for backend integration.
-    void payload;
-    setTimeout(() => {
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('Submission failed');
       setStatus('success');
       form.reset();
       setInterest('Minchi Business');
-    }, 900);
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (

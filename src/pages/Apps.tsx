@@ -156,13 +156,8 @@ export default function Apps() {
         subtitle="Manage sales, stock, bills, assets, staff and more. Everything your business needs, including POS, in one connected system."
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
-        <Reveal delay={4}>
-          <p className="max-w-2xl text-lg leading-relaxed text-navy-500">
-            Minchi Apps is designed for businesses that want to manage their own operations and access real-time information as data is updated.
-          </p>
-        </Reveal>
         <Reveal delay={5}>
-          <div className="mt-12">
+          <div>
             <DeviceMockup className="w-full" />
           </div>
         </Reveal>

@@ -191,8 +191,8 @@ export default function Home() {
                   For professionals
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-brand">
-                    <img src="/Minchi_Pro.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl overflow-hidden bg-navy-800">
+                    <img src="/Minchi_Pro.png" alt="" className="h-full w-full object-cover" aria-hidden="true" />
                   </span>
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Pro</span>
                 </div>
@@ -226,8 +226,8 @@ export default function Home() {
               <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-brand">
-                      <img src="/Minchi_AI.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl overflow-hidden bg-white">
+                      <img src="/Minchi_AI.png" alt="" className="h-full w-full object-cover" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi AI</span>
                   </div>

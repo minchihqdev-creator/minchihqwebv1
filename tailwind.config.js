@@ -46,6 +46,7 @@ export default {
         'orbit': 'orbit 20s linear infinite',
         'orbit-reverse': 'orbit-reverse 25s linear infinite',
         'stage-wave': 'stage-wave 3.2s ease-in-out infinite',
+        'stage-highlight': 'stage-highlight 12.8s cubic-bezier(0.45, 0, 0.55, 1) infinite',
         'chat-in': 'chat-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
       keyframes: {
@@ -109,6 +110,17 @@ export default {
         'stage-wave': {
           '0%, 30%, 100%': { transform: 'translateY(0)' },
           '10%': { transform: 'translateY(-8px)' },
+        },
+        'stage-highlight': {
+          '0%, 4%': { transform: 'translateX(0px)', opacity: '0.7' },
+          '21%, 25%': { transform: 'translateX(200px)', opacity: '0.7' },
+          '29%': { opacity: '0' },
+          '46%, 50%': { transform: 'translateX(400px)', opacity: '0.7' },
+          '54%': { opacity: '0' },
+          '71%, 75%': { transform: 'translateX(600px)', opacity: '0.7' },
+          '79%': { opacity: '0' },
+          '88%': { opacity: '0' },
+          '100%': { transform: 'translateX(0px)', opacity: '0' },
         },
         'chat-in': {
           '0%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
