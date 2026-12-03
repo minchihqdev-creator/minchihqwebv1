@@ -22,12 +22,12 @@ const values = [
 const teamGroups = [
   {
     icon: Cpu,
-    name: 'Technology team',
+    name: 'Apps team',
     desc: 'Engineers and product builders who design and maintain the Minchi platform — the systems that collect, process and organise business information.',
   },
   {
     icon: BriefcaseIcon,
-    name: 'Operations team',
+    name: 'Business team',
     desc: 'Information professionals who work directly with businesses: gathering records, verifying data and preparing the reports Minchi is known for.',
   },
   {
