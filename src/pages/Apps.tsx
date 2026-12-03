@@ -181,7 +181,7 @@ export default function Apps() {
                       Core module
                     </span>
                     <span className="inline-flex items-center rounded-full bg-brand-yellow/10 px-3.5 py-1.5 text-[11px] font-semibold text-brand-yellow">
-                      Under development
+                      Live
                     </span>
                   </div>
                   <div className="mt-6 flex items-center gap-3">
