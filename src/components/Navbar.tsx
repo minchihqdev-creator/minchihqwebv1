@@ -10,7 +10,6 @@ const links = [
   { label: 'Pro', to: '/pro' },
   { label: 'How it works', to: '/how' },
   { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
 ];
 
 export default function Navbar() {
