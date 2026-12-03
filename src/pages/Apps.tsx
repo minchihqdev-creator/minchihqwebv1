@@ -193,7 +193,7 @@ export default function Apps() {
                     </h2>
                   </div>
                   <p className="mt-4 font-display text-xl font-semibold gradient-brand-text">
-                    Understand your business finances — no accountant needed.
+                    Understand your business finances.
                   </p>
                   <p className="mt-4 max-w-lg text-sm lg:text-base leading-relaxed text-navy-200">
                     One central place where all your money comes together. Finance automatically collects what you earn, spend, owe and hold — from every other Minchi module — and turns it into a picture any business owner can read at a glance.
