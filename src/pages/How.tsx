@@ -32,7 +32,7 @@ const journeySteps = [
   {
     num: '02',
     label: 'Collect',
-    title: 'Every sale, everywhere, flows in.',
+    title: 'Everything, everywhere, flows in.',
     body: 'Each cafe till, restaurant bill, hostel booking, hotel invoice, surf lesson and boutique sale runs through Minchi Apps. A coffee sold in Weligama and a room booked in Galle appear in the same live system within seconds.',
   },
   {
