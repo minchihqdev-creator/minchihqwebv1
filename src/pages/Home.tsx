@@ -275,7 +275,7 @@ export default function Home() {
                 <ul className="mt-8 space-y-3">
                   {[
                     'Minchi Business — connects staff, management and professionals',
-                    'Minchi Apps — POS, sales, stock, staff and more, with Minchi Finance as its core module (under development)',
+                    'Minchi Apps — POS, sales, stock, staff and more, with Minchi Finance as its core module',
                     'Minchi Pro — professionals collaborating with and supporting businesses',
                     'Minchi AI — intelligent analysis on top of organised business data',
                   ].map((item) => (
