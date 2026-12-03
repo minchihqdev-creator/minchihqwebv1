@@ -268,9 +268,10 @@ export function ProcessFourStage({ className = '' }: { className?: string }) {
           </g>
         );
       })}
-      {/* highlight ring travelling from 01 to 04 */}
+      {/* highlight ring travelling from 01 to 04 — kept last so it paints above every circle */}
       <g className="animate-stage-highlight" style={{ transformOrigin: `${startX}px ${y}px` }}>
-        <circle r="36" fill="none" stroke={`url(#${G})`} strokeWidth="2" opacity="0.7" />
+        <circle r="36" fill="none" stroke={`url(#${G})`} strokeWidth="2.5" />
+        <circle r="42" fill={`url(#${G})`} opacity="0.08" />
       </g>
     </svg>
   );

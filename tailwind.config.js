@@ -112,15 +112,17 @@ export default {
           '10%': { transform: 'translateY(-8px)' },
         },
         'stage-highlight': {
-          '0%, 4%': { transform: 'translateX(0px)', opacity: '0.7' },
-          '21%, 25%': { transform: 'translateX(200px)', opacity: '0.7' },
-          '29%': { opacity: '0' },
-          '46%, 50%': { transform: 'translateX(400px)', opacity: '0.7' },
-          '54%': { opacity: '0' },
-          '71%, 75%': { transform: 'translateX(600px)', opacity: '0.7' },
-          '79%': { opacity: '0' },
-          '88%': { opacity: '0' },
-          '100%': { transform: 'translateX(0px)', opacity: '0' },
+          // Ring lands on each circle (0 / 200 / 400 / 600), holds, then
+          // sweeps back to 01 — one full lap every 12.8s.
+          '0%, 6%': { transform: 'translateX(0px)' },
+          '14%': { transform: 'translateX(200px)' },
+          '20%': { transform: 'translateX(200px)' },
+          '28%': { transform: 'translateX(400px)' },
+          '34%': { transform: 'translateX(400px)' },
+          '42%': { transform: 'translateX(600px)' },
+          '56%': { transform: 'translateX(600px)' },
+          '76%': { transform: 'translateX(0px)' },
+          '100%': { transform: 'translateX(0px)' },
         },
         'chat-in': {
           '0%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
