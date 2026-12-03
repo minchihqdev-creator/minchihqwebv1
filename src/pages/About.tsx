@@ -32,7 +32,7 @@ const teamGroups = [
   },
   {
     icon: Handshake,
-    name: 'Support team',
+    name: 'Help team',
     desc: 'People who help businesses and professionals get the most from Minchi — guiding setup, questions and ongoing collaboration.',
   },
 ];
