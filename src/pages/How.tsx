@@ -8,9 +8,9 @@ import Reveal from '../components/Reveal';
 
 /* Journey data — three joint-venture owners, one shared portfolio in Sri Lanka */
 const owners = [
-  { flag: '🇪🇺', place: 'Europe', role: 'Joint venture partner' },
-  { flag: '🇺🇸', place: 'USA', role: 'Joint venture partner' },
-  { flag: '🇱🇰', place: 'Sri Lanka', role: 'Joint venture partner — on the ground' },
+  { flag: '🇪🇺', place: 'Europe', role: 'Peter' },
+  { flag: '🇺🇸', place: 'USA', role: 'Hannah' },
+  { flag: '🇱🇰', place: 'Sri Lanka', role: 'Saman — on the ground' },
 ];
 
 const portfolio = [
