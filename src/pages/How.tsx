@@ -6,11 +6,46 @@ import {
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 
+/* Flag drawings in a 36x24 space — emoji flags don't render on all systems */
+function FlagShape({ code }: { code: 'EU' | 'US' | 'LK' }) {
+  if (code === 'EU') {
+    return (
+      <>
+        <rect width="36" height="24" fill="#003399" />
+        {Array.from({ length: 8 }).map((_, i) => {
+          const a = (i / 8) * Math.PI * 2;
+          return <circle key={i} cx={18 + Math.sin(a) * 6.5} cy={12 - Math.cos(a) * 6.5} r="1.2" fill="#FFCC00" />;
+        })}
+      </>
+    );
+  }
+  if (code === 'US') {
+    return (
+      <>
+        <rect width="36" height="24" fill="#B22234" />
+        {[2, 6, 10, 14, 18, 22].map((y) => (
+          <rect key={y} y={y} width="36" height="2" fill="white" />
+        ))}
+        <rect width="15" height="12" fill="#3C3B6E" />
+      </>
+    );
+  }
+  return (
+    <>
+      <rect width="36" height="24" fill="#FFB700" />
+      <rect x="2" y="2" width="8" height="20" fill="#00534E" />
+      <rect x="10" y="2" width="6" height="20" fill="#EB7400" />
+      <rect x="18" y="2" width="16" height="20" fill="#8D153A" />
+      <circle cx="26" cy="12" r="4.5" fill="#FFB700" />
+    </>
+  );
+}
+
 /* Journey data — three joint-venture owners, one shared portfolio in Sri Lanka */
 const owners = [
-  { flag: '🇪🇺', place: 'Europe', role: 'Peter' },
-  { flag: '🇺🇸', place: 'USA', role: 'Hannah' },
-  { flag: '🇱🇰', place: 'Sri Lanka', role: 'Saman — on the ground' },
+  { code: 'EU' as const, place: 'Europe', role: 'Peter' },
+  { code: 'US' as const, place: 'USA', role: 'Hannah' },
+  { code: 'LK' as const, place: 'Sri Lanka', role: 'Saman — on the ground' },
 ];
 
 const portfolio = [
@@ -113,7 +148,11 @@ function JourneyIllustration() {
           <g className="animate-float-slow" style={{ animationDelay: `${i * 1.1}s` }}>
             <circle r="34" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
             <circle r="26" fill={`url(#${G})`} opacity="0.1" />
-            <text textAnchor="middle" y="5" style={{ fontSize: '18px' }}>{o.label === 'Europe' ? '🇪🇺' : o.label === 'USA' ? '🇺🇸' : '🇱🇰'}</text>
+            <g transform="translate(-10, -6.5)">
+              <svg x="0" y="0" width="20" height="13" viewBox="0 0 36 24">
+                <FlagShape code={o.label === 'Europe' ? 'EU' : o.label === 'USA' ? 'US' : 'LK'} />
+              </svg>
+            </g>
             <text textAnchor="middle" y="52" fill="#4A5079" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.08em', fontFamily: 'Inter' }}>{o.label.toUpperCase()}</text>
           </g>
         </g>
@@ -180,7 +219,9 @@ export default function How() {
             {owners.map((o, i) => (
               <Reveal key={o.place} delay={(i + 1) as 1 | 2 | 3}>
                 <div className="h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
-                  <span className="text-4xl" aria-hidden>{o.flag}</span>
+                  <svg viewBox="0 0 36 24" className="h-8 w-12 rounded shadow-sm" aria-hidden>
+                    <FlagShape code={o.code} />
+                  </svg>
                   <h3 className="mt-4 font-display text-2xl font-semibold text-navy-800">{o.place}</h3>
                   <p className="mt-2 text-sm font-semibold gradient-brand-text">{o.role}</p>
                 </div>

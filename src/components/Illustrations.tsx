@@ -261,7 +261,6 @@ export function ProcessFourStage({ className = '' }: { className?: string }) {
           <g key={s.num} transform={`translate(${x}, ${y})`}>
             <g className="animate-stage-wave" style={{ animationDelay: `${i * 0.8}s` }}>
               <circle r="30" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
-              {active && <circle r="36" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />}
               <text textAnchor="middle" y="6" fill={active ? '#FF5C1A' : '#15162A'} style={{ fontSize: '15px', fontWeight: 700, fontFamily: fontDisplay }}>{s.num}</text>
               <text textAnchor="middle" y="62" fill="#4A5079" style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.01em', fontFamily: fontDisplay }}>{s.label}</text>
             </g>
