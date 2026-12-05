@@ -219,64 +219,6 @@ export function AppsCardIllustration({ className = '' }: { className?: string })
 }
 
 /* ============================================================
-   FOUR-STAGE PROCESS — Operate
-   A quiet progress rail with one comet sweeping through
-   numbered stages.
-   ============================================================ */
-export function ProcessFourStage({ className = '' }: { className?: string }) {
-  const stages = [
-    { num: '01', label: 'Gather' },
-    { num: '02', label: 'Extract' },
-    { num: '03', label: 'Process' },
-    { num: '04', label: 'Report' },
-  ];
-  const spacing = 200;
-  const startX = 100;
-  const y = 80;
-
-  return (
-    <svg viewBox="0 0 900 200" className={className} fill="none" role="img" aria-label="Four-stage process: Gather, Extract, Process, Report">
-      <Defs />
-
-      {/* base rail */}
-      <line x1={startX} y1={y} x2={startX + spacing * 3} y2={y} stroke="#15162A" strokeOpacity="0.08" strokeWidth="1.25" />
-      {/* comet sweeping the rail */}
-      <line
-        x1={startX}
-        y1={y}
-        x2={startX + spacing * 3}
-        y2={y}
-        stroke={`url(#${G})`}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeDasharray="40 560"
-        className="animate-flow-comet"
-        opacity="0.8"
-      />
-
-      {stages.map((s, i) => {
-        const x = startX + i * spacing;
-        const active = i === 0;
-        return (
-          <g key={s.num} transform={`translate(${x}, ${y})`}>
-            <g className="animate-stage-wave" style={{ animationDelay: `${i * 0.8}s` }}>
-              <circle r="30" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
-              <text textAnchor="middle" y="6" fill={active ? '#FF5C1A' : '#15162A'} style={{ fontSize: '15px', fontWeight: 700, fontFamily: fontDisplay }}>{s.num}</text>
-              <text textAnchor="middle" y="62" fill="#4A5079" style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.01em', fontFamily: fontDisplay }}>{s.label}</text>
-            </g>
-          </g>
-        );
-      })}
-      {/* highlight ring travelling from 01 to 04 — kept last so it paints above every circle */}
-      <g className="animate-stage-highlight" style={{ transformOrigin: `${startX}px ${y}px` }}>
-        <circle r="36" fill="none" stroke={`url(#${G})`} strokeWidth="2.5" />
-        <circle r="42" fill={`url(#${G})`} opacity="0.08" />
-      </g>
-    </svg>
-  );
-}
-
-/* ============================================================
    NETWORK — Operate page
    Three quiet columns joined by converging hairlines with
    travelling pulses; the hub is a single navy card.

@@ -45,8 +45,6 @@ export default {
         'draw': 'draw 2.5s ease-in-out forwards',
         'orbit': 'orbit 20s linear infinite',
         'orbit-reverse': 'orbit-reverse 25s linear infinite',
-        'stage-wave': 'stage-wave 3.2s ease-in-out infinite',
-        'stage-highlight': 'stage-highlight 12.8s cubic-bezier(0.45, 0, 0.55, 1) infinite',
         'chat-in': 'chat-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
       keyframes: {
@@ -106,23 +104,6 @@ export default {
         'orbit-reverse': {
           '0%': { transform: 'rotate(360deg) translateX(var(--orbit-r, 120px)) rotate(-360deg)' },
           '100%': { transform: 'rotate(0deg) translateX(var(--orbit-r, 120px)) rotate(0deg)' },
-        },
-        'stage-wave': {
-          '0%, 30%, 100%': { transform: 'translateY(0)' },
-          '10%': { transform: 'translateY(-8px)' },
-        },
-        'stage-highlight': {
-          // Ring lands on each circle (0 / 200 / 400 / 600), holds, then
-          // sweeps back to 01 — one full lap every 12.8s.
-          '0%, 6%': { transform: 'translateX(0px)' },
-          '14%': { transform: 'translateX(200px)' },
-          '20%': { transform: 'translateX(200px)' },
-          '28%': { transform: 'translateX(400px)' },
-          '34%': { transform: 'translateX(400px)' },
-          '42%': { transform: 'translateX(600px)' },
-          '56%': { transform: 'translateX(600px)' },
-          '76%': { transform: 'translateX(0px)' },
-          '100%': { transform: 'translateX(0px)' },
         },
         'chat-in': {
           '0%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },

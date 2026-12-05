@@ -4,7 +4,6 @@ import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import {
   BusinessEcosystemWorkflow,
-  ProcessFourStage,
 } from '../components/Illustrations';
 
 const areas = [
@@ -99,12 +98,6 @@ export default function Business() {
               </h2>
             </Reveal>
           </div>
-
-          <Reveal delay={2}>
-            <div className="mt-14">
-              <ProcessFourStage className="w-full" />
-            </div>
-          </Reveal>
 
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
