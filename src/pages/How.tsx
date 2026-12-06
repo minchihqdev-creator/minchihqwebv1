@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
 
 /* Flag drawings in a 36x24 space — emoji flags don't render on all systems */
 function FlagShape({ code }: { code: 'EU' | 'US' | 'LK' }) {
@@ -32,6 +33,10 @@ function FlagShape({ code }: { code: 'EU' | 'US' | 'LK' }) {
   }
   return (
     <>
+      <Seo
+        title="How It Works — The Minchi Ecosystem"
+        description="See how the Minchi ecosystem — Business, Apps, Pro and AI — works together, step by step, across a portfolio of businesses in Sri Lanka."
+      />
       <rect width="36" height="24" fill="#FFB700" />
       <rect x="2" y="2" width="8" height="20" fill="#00534E" />
       <rect x="10" y="2" width="6" height="20" fill="#EB7400" />

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Briefcase, LineChart } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
 import { AboutIllustration } from '../components/Illustrations';
 
 const values = [
@@ -79,6 +80,10 @@ const professionalGroups = [
 export default function About() {
   return (
     <>
+      <Seo
+        title="About — Minchi"
+        description="Minchi combines technology and professional services to help businesses manage information and operations more effectively."
+      />
       <PageHero
         eyebrow="About Minchi"
         title={<>Technology and professional services, working together.</>}

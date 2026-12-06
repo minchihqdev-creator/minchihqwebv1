@@ -16,6 +16,8 @@ const columns = [
   {
     title: 'Company',
     links: [
+      { label: 'Serve', to: '/serve' },
+      { label: 'How It Works', to: '/how-it-works' },
       { label: 'About', to: '/about' },
       { label: 'Contact', to: '/contact' },
     ],
@@ -70,7 +72,7 @@ export default function Footer() {
           ))}
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Product access</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Access</h4>
             <ul className="mt-4 space-y-3">
               {productLinks.map((l) => (
                 <li key={l.label}>

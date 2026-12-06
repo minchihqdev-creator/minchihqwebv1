@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, BarChart3, MessageSquare, Users, Briefcase, Building2, Sparkles, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
+import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { AIIllustration } from '../components/Illustrations';
 
 const audiences = [
@@ -98,6 +100,10 @@ function ChatDemo() {
 export default function AI() {
   return (
     <>
+      <Seo
+        title="Minchi AI — Intelligent analysis on your business data"
+        description="Minchi AI turns organised business information into intelligent analysis, insights and decision support."
+      />
       <PageHero
         eyebrow="Minchi AI"
         title={<>Ask your business. Get answers.</>}
@@ -331,6 +337,8 @@ export default function AI() {
           </Reveal>
         </div>
       </section>
+
+      <SolutionCrossLinks />
     </>
   );
 }

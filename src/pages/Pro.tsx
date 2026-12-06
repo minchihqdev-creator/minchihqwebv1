@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Handshake, Briefcase, Users, ShieldCheck, LineChart, FolderKanban } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
+import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { ProWorkflowIllustration } from '../components/Illustrations';
 
 const engage = [
@@ -43,6 +45,10 @@ const disciplines = [
 export default function Pro() {
   return (
     <>
+      <Seo
+        title="Minchi Pro — Independent professionals, connected to your business"
+        description="Connect with independent accountants, auditors, tax, legal, HR and advisory specialists working from organised records."
+      />
       <PageHero
         eyebrow="Minchi Pro"
         title={<>Leverage Minchi. Focus on your craft.</>}
@@ -279,6 +285,8 @@ export default function Pro() {
           </Reveal>
         </div>
       </section>
+
+      <SolutionCrossLinks />
     </>
   );
 }

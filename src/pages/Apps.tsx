@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Wallet, ArrowDownLeft, ArrowUpRight, Landmark, Users, Receipt, Banknote, TrendingUp } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
+import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import { DeviceMockup } from '../components/Illustrations';
 import type { ReactNode } from 'react';
 
@@ -150,6 +152,10 @@ function ModuleVisual({ index }: { index: number }) {
 export default function Apps() {
   return (
     <>
+      <Seo
+        title="Minchi Apps — Business applications for daily operations"
+        description="Complete business apps including POS — sales, stock, bills, staff and assets, all connected in one system."
+      />
       <PageHero
         eyebrow="Minchi Apps"
         title={<>Your entire business. One complete solution.</>}
@@ -362,6 +368,8 @@ export default function Apps() {
           </Reveal>
         </div>
       </section>
+
+      <SolutionCrossLinks />
     </>
   );
 }

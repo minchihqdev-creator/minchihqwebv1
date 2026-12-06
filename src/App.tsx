@@ -1,8 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import Serve from './pages/Serve';
 import Apps from './pages/Apps';
 import Business from './pages/Business';
 import About from './pages/About';
@@ -22,11 +23,13 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/serve" element={<Serve />} />
             <Route path="/apps" element={<Apps />} />
             <Route path="/business" element={<Business />} />
             <Route path="/pro" element={<Pro />} />
             <Route path="/ai" element={<AI />} />
-            <Route path="/how" element={<How />} />
+            <Route path="/how" element={<Navigate to="/how-it-works" replace />} />
+            <Route path="/how-it-works" element={<How />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Users, Briefcase, CreditCard } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
+import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import {
   BusinessEcosystemWorkflow,
 } from '../components/Illustrations';
@@ -37,6 +39,10 @@ const keepOptions = [
 export default function Business() {
   return (
     <>
+      <Seo
+        title="Minchi Business — Managed business information services"
+        description="A dedicated team that collects, organises and reports your business information so you stay informed and in control."
+      />
       <PageHero
         eyebrow="Minchi Business"
         title={<>Your business information. Taken care of.</>}
@@ -215,6 +221,8 @@ export default function Business() {
           </Reveal>
         </div>
       </section>
+
+      <SolutionCrossLinks />
     </>
   );
 }

@@ -2,17 +2,26 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Loader2, MessageCircle, Zap } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo';
 import { whatsappLink, WHATSAPP_DISPLAY } from '../components/SocialLinks';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-const interestOptions = ['Minchi Business', 'Minchi Apps', 'Minchi Pro', 'Not sure'] as const;
+const interestOptions = [
+  'Business Management',
+  'Apps',
+  'AI',
+  'Professional Services',
+  'Investment / New Business Setup',
+  'Multi-location Businesses',
+  'Not sure',
+] as const;
 
 const CONTACT_EMAIL = 'minchihq@gmail.com';
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
-  const [interest, setInterest] = useState<string>('Minchi Business');
+  const [interest, setInterest] = useState<string>('Business Management');
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -39,7 +48,7 @@ export default function Contact() {
       if (!res.ok) throw new Error('Submission failed');
       setStatus('success');
       form.reset();
-      setInterest('Minchi Business');
+      setInterest('Business Management');
     } catch {
       setStatus('error');
     }
@@ -47,6 +56,10 @@ export default function Contact() {
 
   return (
     <>
+      <Seo
+        title="Contact — Minchi"
+        description="Talk to the Minchi team about business management, apps, AI, professional services, investment and multi-location operations."
+      />
       <PageHero
         eyebrow="Contact"
         title={<>Let's talk.</>}
