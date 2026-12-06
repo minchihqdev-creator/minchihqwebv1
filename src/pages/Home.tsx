@@ -406,6 +406,68 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== Transformed in 90 days ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-50/40 overflow-hidden">
+        <div className="absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-orange opacity-[0.05] blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500">
+                <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
+                28 days to transformed
+              </span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-6 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                We transform your business in <span className="gradient-brand-text">28 days</span> — step by step, seamlessly.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                No disruption. No downtime. No retraining marathons. Our team works alongside yours, quietly taking over the information burden while your business keeps running exactly as it does today — doors open, guests served, sales recorded. By day 28, your business runs on organised information without you ever having pressed pause.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { phase: 'Days 1–7', title: 'Listen & Map', desc: 'We learn how your business really runs.', icon: Users },
+              { phase: 'Days 8–17', title: 'Set Up & Absorb', desc: 'Systems in place while your team keeps working.', icon: ShieldCheck },
+              { phase: 'Days 18–24', title: 'Run & Refine', desc: 'Operations flow through Minchi, reports begin.', icon: LineChart },
+              { phase: 'Days 25–28', title: 'Own The Clarity', desc: 'Everything organised, in one place, yours.', icon: Sparkles },
+            ].map((p, i) => (
+              <Reveal key={p.phase} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+                <div className="group relative flex h-full flex-col rounded-3xl bg-white border border-navy-100 p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
+                      <p.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
+                    </span>
+                    <span className="font-display text-xs font-bold uppercase tracking-[0.14em] gradient-brand-text">{p.phase}</span>
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-500">{p.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={2}>
+            <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-3xl bg-navy-800 px-8 py-8 sm:flex-row">
+              <p className="max-w-xl text-center font-display text-xl font-semibold text-white sm:text-left">
+                Day 1 to day 28: your business never stops. <span className="gradient-brand-text">The chaos does.</span>
+              </p>
+              <Link
+                to="/contact"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
+              >
+                Start your 28 days
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ===== Premium partnership proposition ===== */}
       <section className="relative py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
