@@ -13,6 +13,7 @@ const solutions = [
 const links = [
   { label: 'How', to: '/how-it-works' },
   { label: 'About', to: '/about' },
+  { label: 'Work', to: '/work' },
   { label: 'Contact', to: '/contact' },
 ];
 
