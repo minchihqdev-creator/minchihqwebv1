@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles, RadioTower } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
@@ -35,6 +35,13 @@ const pillars = [
     body: 'Access to independent accountants, auditors, tax, legal, HR and advisory specialists who work from your organised records.',
     dark: false,
   },
+  {
+    to: '/iot',
+    badge: 'Minchi IoT',
+    title: 'Your physical business, connected.',
+    body: 'Connected sensors and smart appliances watch cold rooms, energy and guest comfort around the clock — cutting waste and lifting service, automatically.',
+    dark: true,
+  },
 ];
 
 const segments = [
@@ -60,7 +67,12 @@ const reasons = [
   {
     icon: Sparkles,
     title: 'One connected ecosystem',
-    body: 'Management, apps, intelligence and professional expertise work from the same truth — no more disconnected tools and scattered spreadsheets.',
+    body: 'Management, apps, intelligence, professionals and sensors work from the same truth — no more disconnected tools and scattered spreadsheets.',
+  },
+  {
+    icon: RadioTower,
+    title: 'Eyes on the physical business',
+    body: 'Connected sensors watch cold rooms, energy and equipment around the clock — so a problem is caught before it becomes a loss.',
   },
 ];
 
@@ -217,9 +229,9 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map((r, i) => (
-              <Reveal key={r.title} delay={(i + 1) as 1 | 2 | 3}>
+              <Reveal key={r.title} delay={(i + 1) as 1 | 2 | 3 | 4}>
                 <div className="h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl gradient-brand">
                     <r.icon className="h-5 w-5 text-white" />
@@ -238,17 +250,17 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The four pillars</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The five pillars</span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                One ecosystem. Four connected parts.
+                One ecosystem. Five connected parts.
               </h2>
             </Reveal>
           </div>
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             {pillars.map((p, i) => (
-              <Reveal key={p.to} delay={((i % 2) + 1) as 1 | 2}>
+              <Reveal key={p.to} delay={((i % 2) + 1) as 1 | 2} className={i === 0 ? 'lg:col-span-2' : ''}>
                 <Link
                   to={p.to}
                   className={`group relative block h-full overflow-hidden rounded-3xl p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 ${
@@ -295,14 +307,15 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
             {[
               { step: '01', title: 'Your team operates', body: 'Staff run daily operations on Minchi Apps — every sale, bill and shift recorded at the source.' },
               { step: '02', title: 'Minchi manages', body: 'The Minchi Business team organises the information behind the scenes — verified, structured and reported.' },
               { step: '03', title: 'Professionals advise', body: 'Independent specialists work from the same organised records through Minchi Pro.' },
               { step: '04', title: 'AI answers', body: 'Minchi AI turns the organised data into plain-language insight for every decision.' },
+              { step: '05', title: 'Sensors watch', body: 'Minchi IoT keeps an eye on the physical business — temperatures, energy and equipment — around the clock.' },
             ].map((s, i) => (
-              <Reveal key={s.step} delay={(i + 1) as 1 | 2 | 3 | 4}>
+              <Reveal key={s.step} delay={((i % 5) + 1) as 1 | 2 | 3 | 4 | 5}>
                 <div className="h-full bg-navy-800 px-6 py-8">
                   <span className="font-display text-sm font-bold gradient-brand-text">{s.step}</span>
                   <h3 className="mt-3 font-display text-lg font-semibold text-white">{s.title}</h3>
@@ -389,7 +402,7 @@ export default function Home() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100 sm:grid-cols-3">
             {[
               { value: '50+', label: 'cafes, restaurants, shops and villas run on Minchi every day' },
-              { value: '4', label: 'connected sections — Business, Apps, Pro and AI' },
+              { value: '5', label: 'connected sections — Business, Apps, AI, Pro and IoT' },
               { value: '1', label: 'platform where all your business information lives' },
             ].map((s) => (
               <div key={s.value} className="bg-white px-8 py-10 text-center sm:text-left">

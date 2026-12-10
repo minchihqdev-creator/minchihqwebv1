@@ -18,8 +18,13 @@ export default function Logo({ className = '', showWordmark = true, variant = 'n
         aria-hidden="true"
       />
       {showWordmark && (
-        <span className={`font-display text-xl font-bold tracking-tightest ${text}`}>
-          Minchi HQ
+        <span className={`inline-flex items-baseline gap-2.5 ${text}`}>
+          <span className="font-display text-xl font-bold tracking-tightest">
+            Minchi HQ
+          </span>
+          <span className="hidden md:inline text-[11px] font-medium tracking-wide text-navy-400 whitespace-nowrap">
+            | <span className={variant === 'white' ? 'text-navy-300' : 'text-navy-400'}>A Keenfor Company</span>
+          </span>
         </span>
       )}
     </span>

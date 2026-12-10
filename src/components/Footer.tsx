@@ -3,45 +3,50 @@ import Logo from './Logo';
 import SocialLinks from './SocialLinks';
 import { ArrowUpRight } from 'lucide-react';
 
-const columns = [
+type FooterLink = { label: string; to?: string; href?: string };
+
+const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Solutions',
     links: [
       { label: 'Minchi Business', to: '/business' },
       { label: 'Minchi Apps', to: '/apps' },
-      { label: 'Minchi Pro', to: '/pro' },
       { label: 'Minchi AI', to: '/ai' },
+      { label: 'Minchi IoT', to: '/iot' },
+      { label: 'Minchi Pro', to: '/pro' },
+    ],
+  },
+  {
+    title: 'Discover',
+    links: [
+      { label: 'Who We Serve', to: '/serve' },
+      { label: 'How It Works', to: '/how-it-works' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'Who We Serve', to: '/serve' },
-      { label: 'How It Works', to: '/how-it-works' },
       { label: 'About Us', to: '/about' },
       { label: 'Work With Us', to: '/work' },
       { label: 'Contact Us', to: '/contact' },
     ],
   },
   {
-    title: 'Legal',
+    title: 'Access',
     links: [
       { label: 'Privacy', to: '/privacy' },
       { label: 'Terms', to: '/terms' },
+      { label: 'Log in', href: 'https://business.minchihq.com/login' },
+      { label: 'Sign up', href: 'https://business.minchihq.com/signup' },
     ],
   },
-];
-
-const productLinks = [
-  { label: 'Log in', href: 'https://business.minchihq.com/login' },
-  { label: 'Sign up', href: 'https://business.minchihq.com/signup' },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-navy-800 text-white">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_0.8fr]">
           <div>
             <Logo variant="white" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-navy-200">
@@ -57,37 +62,27 @@ export default function Footer() {
             <div key={col.title}>
               <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">{col.title}</h4>
               <ul className="mt-4 space-y-3">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    <Link
-                      to={l.to}
-                      className="group inline-flex items-center gap-1 text-sm text-navy-100 transition-colors hover:text-white"
-                    >
+                {col.links.map((l) => {
+                  const inner = (
+                    <>
                       {l.label}
                       <ArrowUpRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
-                    </Link>
-                  </li>
-                ))}
+                    </>
+                  );
+                  const cls = 'group inline-flex items-center gap-1 text-sm text-navy-100 transition-colors hover:text-white';
+                  return (
+                    <li key={l.label}>
+                      {l.href ? (
+                        <a href={l.href} className={cls}>{inner}</a>
+                      ) : (
+                        <Link to={l.to ?? '/'} className={cls}>{inner}</Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
-
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Access</h4>
-            <ul className="mt-4 space-y-3">
-              {productLinks.map((l) => (
-                <li key={l.label}>
-                  <a
-                    href={l.href}
-                    className="group inline-flex items-center gap-1 text-sm text-navy-100 transition-colors hover:text-white"
-                  >
-                    {l.label}
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

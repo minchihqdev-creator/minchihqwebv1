@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, RadioTower } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, RadioTower, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
 import Logo from './Logo';
 
 const solutions = [
@@ -11,12 +11,98 @@ const solutions = [
   { label: 'Minchi Pro', to: '/pro', icon: BadgeCheck, desc: 'Professionals, connected' },
 ];
 
-const links = [
-  { label: 'How', to: '/how-it-works' },
-  { label: 'About', to: '/about' },
-  { label: 'Work', to: '/work' },
-  { label: 'Contact', to: '/contact' },
+interface NavGroup {
+  label: string;
+  paths: string[];
+  items: { label: string; to: string; icon: ComponentType<{ className?: string }>; desc: string }[];
+}
+
+const groups: NavGroup[] = [
+  {
+    label: 'Discover',
+    paths: ['/serve', '/how-it-works'],
+    items: [
+      { label: 'Who We Serve', to: '/serve', icon: Users, desc: 'Six segments, one better way' },
+      { label: 'How It Works', to: '/how-it-works', icon: Compass, desc: 'From records to results' },
+    ],
+  },
+  {
+    label: 'Company',
+    paths: ['/about', '/work', '/contact'],
+    items: [
+      { label: 'About Us', to: '/about', icon: Info, desc: 'The team behind Minchi' },
+      { label: 'Work With Us', to: '/work', icon: Briefcase, desc: 'Join the team' },
+      { label: 'Contact Us', to: '/contact', icon: Mail, desc: "Let's talk" },
+    ],
+  },
 ];
+
+function GroupMenu({
+  group,
+  open,
+  onNavigate,
+  layout,
+}: {
+  group: NavGroup;
+  open: boolean;
+  onNavigate: () => void;
+  layout: 'desktop' | 'mobile';
+}) {
+  if (layout === 'desktop') {
+    return (
+      <div
+        className={`transition-all duration-300 ${
+          open ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-1'
+        }`}
+      >
+        <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3">
+          <div className="w-80 rounded-3xl border border-navy-100 bg-white p-3 shadow-[0_24px_60px_-20px_rgba(21,22,42,0.25)]">
+            {group.items.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onNavigate}
+                className="group/item flex items-start gap-3 rounded-2xl px-4 py-3 transition-colors duration-300 hover:bg-navy-50"
+              >
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 transition-colors duration-300 group-hover/item:bg-navy-800">
+                  <item.icon className="h-4 w-4 text-navy-800 transition-colors duration-300 group-hover/item:text-white" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-navy-800">{item.label}</span>
+                  <span className="block text-xs text-navy-400">{item.desc}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div
+      className={`overflow-hidden transition-[max-height,opacity] duration-400 ${
+        open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+      }`}
+    >
+      <div className="space-y-1 pl-3">
+        {group.items.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            onClick={onNavigate}
+            className={({ isActive }) =>
+              `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                isActive ? 'bg-navy-50 text-navy-800' : 'text-navy-500 hover:bg-navy-50'
+              }`
+            }
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function SolutionsMenu({ onNavigate, layout }: { onNavigate: () => void; layout: 'desktop' | 'mobile' }) {
   if (layout === 'desktop') {
@@ -67,7 +153,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [mobileOpenGroup, setMobileOpenGroup] = useState<string | null>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -81,6 +169,8 @@ export default function Navbar() {
     setOpen(false);
     setSolutionsOpen(false);
     setMobileSolutionsOpen(false);
+    setOpenGroup(null);
+    setMobileOpenGroup(null);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -93,6 +183,8 @@ export default function Navbar() {
   const isSolutionsActive = ['/apps', '/business', '/ai', '/iot', '/pro'].some((p) =>
     location.pathname.startsWith(p)
   );
+
+  const groupIsActive = (g: NavGroup) => g.paths.some((p) => location.pathname.startsWith(p));
 
   return (
     <header
@@ -118,26 +210,6 @@ export default function Navbar() {
               {({ isActive }) => (
                 <>
                   Home
-                  <span
-                    className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
-                      isActive ? 'scale-x-100' : 'scale-x-0'
-                    }`}
-                  />
-                </>
-              )}
-            </NavLink>
-
-            <NavLink
-              to="/serve"
-              className={({ isActive }) =>
-                `relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                  isActive ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  Serve
                   <span
                     className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
@@ -180,27 +252,32 @@ export default function Navbar() {
               </div>
             </div>
 
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                className={({ isActive }) =>
-                  `relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                    isActive ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
-                  }`
-                }
+            {groups.map((g) => (
+              <div
+                key={g.label}
+                className="relative"
+                onMouseEnter={() => setOpenGroup(g.label)}
+                onMouseLeave={() => setOpenGroup(null)}
               >
-                {({ isActive }) => (
-                  <>
-                    {l.label}
-                    <span
-                      className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
-                        isActive ? 'scale-x-100' : 'scale-x-0'
-                      }`}
-                    />
-                  </>
-                )}
-              </NavLink>
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={openGroup === g.label}
+                  onClick={() => setOpenGroup(openGroup === g.label ? null : g.label)}
+                  className={`relative flex items-center gap-1.5 px-4 py-2 text-sm font-medium outline-none transition-colors duration-300 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                    groupIsActive(g) ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
+                  }`}
+                >
+                  {g.label}
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${openGroup === g.label ? 'rotate-180' : ''}`} />
+                  <span
+                    className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
+                      groupIsActive(g) ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </button>
+                <GroupMenu group={g} open={openGroup === g.label} onNavigate={() => setOpenGroup(null)} layout="desktop" />
+              </div>
             ))}
           </div>
 
@@ -248,16 +325,6 @@ export default function Navbar() {
           >
             Home
           </NavLink>
-          <NavLink
-            to="/serve"
-            className={({ isActive }) =>
-              `block rounded-xl px-4 py-3.5 text-base font-medium transition-colors ${
-                isActive ? 'bg-navy-50 text-navy-800' : 'text-navy-600 hover:bg-navy-50'
-              }`
-            }
-          >
-            Serve
-          </NavLink>
 
           <button
             onClick={() => setMobileSolutionsOpen((v) => !v)}
@@ -275,19 +342,20 @@ export default function Navbar() {
             <SolutionsMenu layout="mobile" onNavigate={() => setMobileSolutionsOpen(false)} />
           </div>
 
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className={({ isActive }) =>
-                `block rounded-xl px-4 py-3.5 text-base font-medium transition-colors ${
-                  isActive ? 'bg-navy-50 text-navy-800' : 'text-navy-600 hover:bg-navy-50'
-                }`
-              }
-            >
-              {l.label}
-            </NavLink>
+          {groups.map((g) => (
+            <div key={g.label}>
+              <button
+                onClick={() => setMobileOpenGroup(mobileOpenGroup === g.label ? null : g.label)}
+                className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-navy-600 hover:bg-navy-50 transition-colors"
+                aria-expanded={mobileOpenGroup === g.label}
+              >
+                {g.label}
+                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${mobileOpenGroup === g.label ? 'rotate-180' : ''}`} />
+              </button>
+              <GroupMenu group={g} open={mobileOpenGroup === g.label} onNavigate={() => setMobileOpenGroup(null)} layout="mobile" />
+            </div>
           ))}
+
           <a
             href="https://business.minchihq.com/login"
             className="mt-3 flex items-center justify-center gap-2 rounded-full border border-navy-100 px-5 py-3.5 text-sm font-semibold text-navy-800 transition-colors hover:bg-navy-50"

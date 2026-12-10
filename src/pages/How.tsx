@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, Building2, Coffee, Hotel, Shirt, Waves, UtensilsCrossed,
-  Globe2, Sparkles,
+  ArrowRight, Building2, Check, Coffee, Hotel, Shirt, Waves, UtensilsCrossed,
+  Globe2, Sparkles, Thermometer,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
@@ -96,13 +96,15 @@ const journeySteps = [
     title: 'They ask. Minchi AI answers.',
     body: '"Which cafe grew fastest this quarter?" "How did the surf camp do in monsoon season?" The owners ask in plain language and get grounded answers — then decide their next investment with confidence.',
   },
+  {
+    num: '07',
+    label: 'Watch',
+    title: 'Sensors keep watch — day and night.',
+    body: 'In the kitchens, cold rooms and guest areas, Minchi IoT sensors watch temperatures, doors and energy around the clock. When a fridge drifts out of range at 3 a.m., the right staff member knows immediately — before anything is lost.',
+  },
 ];
 
 const collaboration = [
-  {
-    title: 'The owners decide',
-    body: 'Three partners, three time zones, one shared view of all twelve businesses.',
-  },
   {
     title: 'The teams operate',
     body: 'Staff in Sri Lanka run every cafe, hotel and shop on Minchi Apps — sales, stock, staff and bills.',
@@ -118,6 +120,44 @@ const collaboration = [
   {
     title: 'AI answers',
     body: 'Minchi AI turns the organised data into instant, plain-language answers for every decision.',
+  },
+  {
+    title: 'Sensors watch',
+    body: 'Minchi IoT monitors the physical business — cold rooms, energy, equipment — and alerts the team the moment something needs attention.',
+  },
+];
+
+/* Plain-words explainer — what each part of the ecosystem actually is */
+const plainParts = [
+  {
+    name: 'Minchi Business',
+    plain: 'Our team, working for you',
+    body: 'Real people who collect, organise and double-check your business information — so you never chase receipts, files or staff for answers again.',
+    who: 'Who it is for: you, the owner',
+  },
+  {
+    name: 'Minchi Apps',
+    plain: 'The tools your staff use',
+    body: 'Simple apps for running the day — sales, stock, bills and staff, recorded at the source as work happens. Nothing extra for your team to remember.',
+    who: 'Who it is for: your staff',
+  },
+  {
+    name: 'Minchi Pro',
+    plain: 'Trusted professionals, connected',
+    body: 'Independent accountants, auditors, tax and legal specialists who work straight from your organised records — no more shoeboxes of documents in March.',
+    who: 'Who it is for: your accountant & advisors',
+  },
+  {
+    name: 'Minchi AI',
+    plain: 'Answers, not spreadsheets',
+    body: 'Ask a question about your business in plain language — "which location made the most last month?" — and get an answer grounded in your real records.',
+    who: 'Who it is for: your decisions',
+  },
+  {
+    name: 'Minchi IoT',
+    plain: 'Sensors that never sleep',
+    body: 'Connected sensors watch fridges, cold rooms, energy and equipment around the clock — and alert your team before a small issue becomes a real loss.',
+    who: 'Who it is for: your premises & equipment',
   },
 ];
 
@@ -193,14 +233,14 @@ export default function How() {
     <>
       <Seo
         title="How Minchi Works | Business Management Ecosystem"
-        description="See how the Minchi ecosystem — Business, Apps, Pro and AI — works together step by step to organise information, operations and professional advice for your businesses."
+        description="See how the Minchi ecosystem — Business, Apps, Pro, AI and IoT — works together step by step to organise information, operations and professional advice for your businesses."
         path="/how-it-works"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
             'How Minchi Works | Business Management Ecosystem',
             '/how-it-works',
-            'See how the Minchi ecosystem — Business, Apps, Pro and AI — works together, step by step.'
+            'See how the Minchi ecosystem — Business, Apps, Pro, AI and IoT — works together, step by step.'
           ),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -211,7 +251,7 @@ export default function How() {
       <PageHero
         eyebrow="How it works"
         title={<>One ecosystem. One journey. Twelve businesses.</>}
-        subtitle="Follow the story of three joint-venture owners across the world and see how the whole Minchi ecosystem works for them — step by step."
+        subtitle="Follow the story of three joint-venture owners across the world and see how the whole Minchi ecosystem — people, apps, professionals, AI and sensors — works for them, step by step."
         cta={{ label: 'Start Your Own Journey', to: '/contact' }}
       >
         <Reveal delay={4}>
@@ -220,6 +260,42 @@ export default function How() {
           </div>
         </Reveal>
       </PageHero>
+
+      {/* ===== The five parts, in plain words ===== */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">First, the pieces</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                Five parts. Explained simply.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                You will hear the names everywhere — here is what each one actually is, and who it works for. No jargon, no dashboards to learn.
+              </p>
+            </Reveal>
+          </div>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {plainParts.map((p, i) => (
+              <Reveal key={p.name} delay={((i % 3) + 1) as 1 | 2 | 3}>
+                <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-xl font-semibold text-navy-800">{p.name}</h3>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] gradient-brand-text">0{i + 1}</span>
+                  </div>
+                  <p className="mt-1.5 text-sm font-semibold text-brand-orange">{p.plain}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{p.body}</p>
+                  <p className="mt-4 border-t border-navy-100 pt-4 text-xs font-medium text-navy-400">{p.who}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ===== The owners ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
@@ -249,13 +325,13 @@ export default function How() {
           </div>
 
           <Reveal delay={2}>
-            <div className="mt-12 rounded-3xl bg-navy-800 p-8 lg:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Their shared portfolio in Sri Lanka</p>
+            <div className="mt-12 rounded-3xl border border-navy-100 bg-white p-8 lg:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Their shared portfolio in Sri Lanka</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
                 {portfolio.map((p) => (
-                  <div key={p.label} className="rounded-2xl bg-white/5 border border-white/10 px-4 py-5 text-center">
-                    <p.icon className="mx-auto h-5 w-5 text-brand-yellow" />
-                    <p className="mt-3 text-sm font-semibold text-white">{p.label}</p>
+                  <div key={p.label} className="rounded-2xl bg-navy-50/60 px-4 py-5 text-center">
+                    <p.icon className="mx-auto h-5 w-5 text-navy-800" />
+                    <p className="mt-3 text-sm font-semibold text-navy-800">{p.label}</p>
                   </div>
                 ))}
               </div>
@@ -308,6 +384,47 @@ export default function How() {
                 )}
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== What you get, month to month ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-50/40">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] items-start">
+            <div>
+              <Reveal>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">What arrives with you</span>
+              </Reveal>
+              <Reveal delay={1}>
+                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                  What actually lands in your hands.
+                </h2>
+              </Reveal>
+              <Reveal delay={2}>
+                <p className="mt-5 text-navy-500 leading-relaxed">
+                  Behind the scenes, the ecosystem keeps working. In your hands, it becomes remarkably simple — a clear picture of every business, every month, with nothing for you to run.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={2}>
+              <ul className="space-y-3">
+                {[
+                  'Monthly reports for every business, in one format you can read in minutes',
+                  'Live numbers for today’s sales, stock and bills — not last month’s guesses',
+                  'Professionals who already know your records before the first call',
+                  'Alerts from your premises when something needs attention — not after the fact',
+                  'One place to ask any question and get a grounded answer',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 rounded-2xl border border-navy-100 bg-white px-6 py-5 transition-colors duration-300 hover:border-navy-200">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full gradient-brand">
+                      <Check className="h-3 w-3 text-white" />
+                    </span>
+                    <span className="text-sm text-navy-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -459,6 +576,25 @@ function MiniScene({ index }: { index: number }) {
       <rect x="170" y="76" width="180" height="30" rx="15" fill={`url(#${G})`} opacity="0.12" className="animate-pulse-soft" />
       <text x="190" y="96" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: 'Inter' }}>Up 14% — best season yet.</text>
       <path d="M115 60 C 180 66, 220 70, 250 74" stroke={`url(#${G})`} strokeWidth="1.75" strokeDasharray="8 60" className="animate-flow-comet" fill="none" />
+    </svg>,
+    // 07 Watch — sensor signal rising to an alert
+    <svg key="s6" viewBox="0 0 360 140" className="w-full" fill="none" aria-hidden>
+      <defs>
+        <linearGradient id={G} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#FF5C1A" />
+          <stop offset="100%" stopColor="#FFCB01" />
+        </linearGradient>
+      </defs>
+      <rect x="40" y="30" width="120" height="80" rx="12" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <Thermometer x="58" y="46" width="20" height="20" stroke="#FF5C1A" strokeWidth="1.5" className="animate-pulse-soft" />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx="150" cy="56" r={8 + i * 10} stroke={`url(#${G})`} strokeWidth="1.5" fill="none" opacity={0.5 - i * 0.15} className="animate-pulse-soft" style={{ animationDelay: `${i * 0.6}s` }} />
+      ))}
+      <rect x="190" y="40" width="130" height="28" rx="14" fill={`url(#${G})`} opacity="0.12" className="animate-pulse-soft" />
+      <text x="206" y="58" fill="#2E3454" style={{ fontSize: '10.5px', fontWeight: 600, fontFamily: 'Inter' }}>Cold room 2 — 8.4 °C</text>
+      <rect x="190" y="76" width="112" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <text x="206" y="94" fill="#4A5079" style={{ fontSize: '10.5px', fontWeight: 600, fontFamily: 'Inter' }}>Alert sent to K., chef</text>
+      <path d="M160 70 C 172 70, 178 62, 190 56" stroke={`url(#${G})`} strokeWidth="1.75" strokeDasharray="6 40" className="animate-flow-comet" fill="none" />
     </svg>,
   ];
   return <>{scenes[index % scenes.length]}</>;

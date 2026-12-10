@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
+import { IoTHeroIllustration } from '../components/Illustrations';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const outcomes = [
@@ -65,7 +66,13 @@ export default function IoT() {
         title={<>Your business, connected.</>}
         subtitle="Connected sensors, smart appliances and automated systems that help food & beverage and hospitality businesses cut waste, save energy and deliver faster, more personal guest experiences."
         cta={{ label: 'Talk to Our Team', to: '/contact' }}
-      />
+      >
+        <Reveal delay={4}>
+          <div className="mt-0 max-w-none">
+            <IoTHeroIllustration className="w-full" />
+          </div>
+        </Reveal>
+      </PageHero>
 
       {/* ===== What it does ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">

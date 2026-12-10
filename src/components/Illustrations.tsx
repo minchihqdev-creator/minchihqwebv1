@@ -988,3 +988,154 @@ export function EcosystemHeroIllustration({ className = '' }: { className?: stri
     </svg>
   );
 }
+
+/* ============================================================
+   IOT HERO — Minchi IoT page hero
+   Central connected hub receiving signals from four sensor
+   nodes: temperature, doors, energy and occupancy — with
+   radiating signal arcs and floating alert chips.
+   ============================================================ */
+export function IoTHeroIllustration({ className = '' }: { className?: string }) {
+  const cx = 250;
+  const cy = 180;
+  const nodes = [
+    { x: 80, y: 70, label: 'Temperature', sub: 'COLD ROOMS · FRIDGES', accent: true },
+    { x: 420, y: 70, label: 'Doors & access', sub: 'OPEN-DOOR ALERTS', accent: false },
+    { x: 80, y: 290, label: 'Energy meters', sub: 'POWER PER ZONE', accent: false },
+    { x: 420, y: 290, label: 'Occupancy', sub: 'COMFORT & USAGE', accent: true },
+  ];
+
+  return (
+    <svg viewBox="0 0 500 360" className={className} fill="none" role="img" aria-label="Sensors for temperature, doors, energy and occupancy sending live signals to the Minchi IoT hub">
+      <Defs />
+
+      {/* halo + signal rings */}
+      <circle cx={cx} cy={cy} r="64" fill={`url(#${G})`} opacity="0.07" className="animate-pulse-soft" />
+      <circle cx={cx} cy={cy} r="140" stroke="#15162A" strokeOpacity="0.05" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r="108" stroke="#15162A" strokeOpacity="0.03" strokeWidth="1" />
+
+      {/* expanding signal wave */}
+      <g style={{ transformOrigin: `${cx}px ${cy}px` }} className="animate-spin-slow">
+        <path d={describeArc(cx, cy, 140, -28, 28)} stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+      </g>
+
+      {/* hairlines + pulses from sensors to hub */}
+      {nodes.map((n, i) => (
+        <g key={`conn${i}`}>
+          <line x1={n.x} y1={n.y} x2={cx} y2={cy} stroke="#15162A" strokeOpacity="0.07" strokeWidth="1" />
+          <line
+            x1={n.x} y1={n.y} x2={cx} y2={cy}
+            stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round"
+            strokeDasharray="10 150" className="animate-flow-comet"
+            style={{ animationDelay: `${i * 0.9}s` }}
+          />
+        </g>
+      ))}
+
+      {/* sensor nodes */}
+      {nodes.map((n, i) => (
+        <g key={`n${i}`} transform={`translate(${n.x}, ${n.y})`}>
+          <rect x="-60" y="-18" width="120" height="36" rx="18" fill="white" stroke={n.accent ? `url(#${G})` : '#15162A'} strokeOpacity={n.accent ? 0.4 : 0.12} strokeWidth="1.25" filter="url(#minchi-soft)" />
+          <circle cx="-44" cy="0" r="4" fill={n.accent ? `url(#${G})` : '#15162A'} fillOpacity={n.accent ? 1 : 0.2} />
+          <text x="-32" y="2" fill="#2E3454" style={{ fontSize: '10px', fontWeight: 600, fontFamily: fontBody }}>{n.label}</text>
+          <text x="-32" y="13" fill="#9BA1BA" style={{ fontSize: '6.5px', fontWeight: 500, letterSpacing: '0.12em', fontFamily: fontBody }}>{n.sub}</text>
+        </g>
+      ))}
+
+      {/* hub — IoT core */}
+      <circle cx={cx} cy={cy} r="44" fill="#15162A" filter="url(#minchi-soft)" />
+      <circle cx={cx} cy={cy} r="52" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />
+      <image href="/Minchi_Logo.png" x={cx - 18} y={cy - 22} width="28" height="28" preserveAspectRatio="xMidYMid meet" />
+      <text x={cx} y={cy + 26} textAnchor="middle" fill="white" style={{ fontSize: '8px', fontWeight: 700, letterSpacing: '0.2em', fontFamily: fontDisplay }}>MINCHI IOT</text>
+
+      {/* floating alert chips */}
+      <g transform="translate(170, 18)"><g className="animate-float-slow">
+        <rect width="64" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        <circle cx="14" cy="14" r="3.5" fill={`url(#${G})`} />
+        <rect x="24" y="12" width="30" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.18" />
+      </g></g>
+      <g transform="translate(278, 306)"><g className="animate-float-slow" style={{ animationDelay: '1.2s' }}>
+        <rect width="64" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        <circle cx="14" cy="14" r="3.5" fill="#15162A" fillOpacity="0.2" />
+        <rect x="24" y="12" width="30" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.18" />
+      </g></g>
+    </svg>
+  );
+}
+
+/* ============================================================
+   WORK HERO — careers page hero
+   Central Minchi HQ hub connected to the three teams —
+   Create, Operate and Accelerate — with a floating CV chip
+   travelling toward the hub.
+   ============================================================ */
+export function WorkHeroIllustration({ className = '' }: { className?: string }) {
+  const cx = 250;
+  const cy = 180;
+  const teams = [
+    { x: 80, y: 70, label: 'Create Team', sub: 'BUILD THE PLATFORM', accent: true },
+    { x: 420, y: 70, label: 'Operate Team', sub: 'ORGANISE INFORMATION', accent: false },
+    { x: 80, y: 290, label: 'Accelerate Team', sub: 'GROWTH & PARTNERS', accent: false },
+    { x: 420, y: 290, label: 'You', sub: 'JOIN THE TEAM', accent: true },
+  ];
+
+  return (
+    <svg viewBox="0 0 500 360" className={className} fill="none" role="img" aria-label="Create, Operate and Accelerate teams — and you — connected to the Minchi HQ hub">
+      <Defs />
+
+      {/* halo + orbit rings */}
+      <circle cx={cx} cy={cy} r="64" fill={`url(#${G})`} opacity="0.07" className="animate-pulse-soft" />
+      <circle cx={cx} cy={cy} r="140" stroke="#15162A" strokeOpacity="0.05" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r="108" stroke="#15162A" strokeOpacity="0.03" strokeWidth="1" />
+
+      {/* slow comet */}
+      <g style={{ transformOrigin: `${cx}px ${cy}px` }} className="animate-spin-slow">
+        <path d={describeArc(cx, cy, 140, -32, 32)} stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+      </g>
+
+      {/* hairlines + pulses to teams */}
+      {teams.map((n, i) => (
+        <g key={`conn${i}`}>
+          <line x1={n.x} y1={n.y} x2={cx} y2={cy} stroke="#15162A" strokeOpacity="0.07" strokeWidth="1" />
+          <line
+            x1={n.x} y1={n.y} x2={cx} y2={cy}
+            stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round"
+            strokeDasharray="10 150" className="animate-flow-comet"
+            style={{ animationDelay: `${i * 0.9}s` }}
+          />
+        </g>
+      ))}
+
+      {/* team nodes */}
+      {teams.map((n, i) => (
+        <g key={`n${i}`} transform={`translate(${n.x}, ${n.y})`}>
+          <rect x="-60" y="-18" width="120" height="36" rx="18" fill="white" stroke={n.accent ? `url(#${G})` : '#15162A'} strokeOpacity={n.accent ? 0.4 : 0.12} strokeWidth="1.25" filter="url(#minchi-soft)" />
+          <circle cx="-44" cy="0" r="4" fill={n.accent ? `url(#${G})` : '#15162A'} fillOpacity={n.accent ? 1 : 0.2} />
+          <text x="-32" y="2" fill="#2E3454" style={{ fontSize: '10px', fontWeight: 600, fontFamily: fontBody }}>{n.label}</text>
+          <text x="-32" y="13" fill="#9BA1BA" style={{ fontSize: '6.5px', fontWeight: 500, letterSpacing: '0.12em', fontFamily: fontBody }}>{n.sub}</text>
+        </g>
+      ))}
+
+      {/* hub — Minchi HQ */}
+      <circle cx={cx} cy={cy} r="44" fill="#15162A" filter="url(#minchi-soft)" />
+      <circle cx={cx} cy={cy} r="52" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />
+      <image href="/Minchi_Logo.png" x={cx - 18} y={cy - 22} width="28" height="28" preserveAspectRatio="xMidYMid meet" />
+      <text x={cx} y={cy + 26} textAnchor="middle" fill="white" style={{ fontSize: '8px', fontWeight: 700, letterSpacing: '0.2em', fontFamily: fontDisplay }}>MINCHI HQ</text>
+
+      {/* floating CV chip */}
+      <g transform="translate(170, 18)"><g className="animate-float-slow">
+        <rect width="66" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        <rect x="10" y="7" width="12" height="14" rx="2" fill={`url(#${G})`} opacity="0.85" />
+        <line x1="12.5" y1="11" x2="19.5" y2="11" stroke="white" strokeWidth="1.25" strokeLinecap="round" />
+        <line x1="12.5" y1="14" x2="19.5" y2="14" stroke="white" strokeWidth="1.25" strokeLinecap="round" />
+        <line x1="12.5" y1="17" x2="17" y2="17" stroke="white" strokeWidth="1.25" strokeLinecap="round" />
+        <rect x="30" y="12" width="28" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.18" />
+      </g></g>
+      <g transform="translate(278, 306)"><g className="animate-float-slow" style={{ animationDelay: '1.2s' }}>
+        <rect width="64" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        <circle cx="14" cy="14" r="3.5" fill={`url(#${G})`} />
+        <rect x="24" y="12" width="30" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.18" />
+      </g></g>
+    </svg>
+  );
+}

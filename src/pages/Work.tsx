@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
+import { WorkHeroIllustration } from '../components/Illustrations';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -200,7 +201,13 @@ export default function Work() {
         eyebrow="Work With Us"
         title={<>Build the better way to operate.</>}
         subtitle="We are a team of builders, organisers and connectors — refreshing how businesses manage information. If that sounds like you, we would love to see your CV."
-      />
+      >
+        <Reveal delay={4}>
+          <div className="mt-0 max-w-none">
+            <WorkHeroIllustration className="w-full" />
+          </div>
+        </Reveal>
+      </PageHero>
 
       {/* ===== Open positions ===== */}
       <section className="relative pb-8">
