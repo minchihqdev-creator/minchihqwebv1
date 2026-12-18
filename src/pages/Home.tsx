@@ -145,7 +145,7 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl lg:col-start-1 lg:row-start-1">
               <Reveal>
                 <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500 backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
@@ -163,10 +163,40 @@ export default function Home() {
                   Bring all your business information together. Stay connected to your business, understand its performance and get meaningful outcomes with MinchiHQ.
                 </p>
               </Reveal>
+            </div>
+
+            <Reveal delay={2} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <div className="relative mx-auto mt-4 min-h-[430px] w-full max-w-[680px] sm:min-h-[520px] lg:mt-0 lg:min-h-[600px]">
+                <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden />
+                <div className="absolute right-[8%] top-[7%] rounded-full border border-navy-100 bg-white/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-500 shadow-[0_12px_28px_-18px_rgba(21,22,42,0.35)] backdrop-blur sm:right-[10%] animate-float-slow">
+                  Your business, at a glance
+                </div>
+                <img
+                  src="/Minchi_Business_Dashboard_Overview.png"
+                  alt="MinchiHQ business dashboard on a tablet"
+                  width="1280"
+                  height="922"
+                  className="absolute left-0 top-[13%] w-[96%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.18)]"
+                />
+                <img
+                  src="/Kasun’s_Business_Performance_Dashboard.png"
+                  alt="MinchiHQ business performance dashboard on a mobile phone"
+                  width="768"
+                  height="1536"
+                  className="absolute bottom-0 right-[2%] z-10 w-[34%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.28)] transition-transform duration-700 hover:rotate-1 animate-float-medium"
+                />
+                <div className="absolute bottom-[3%] left-[7%] z-20 inline-flex items-center gap-2 rounded-full bg-navy-800 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_16px_30px_-16px_rgba(21,22,42,0.55)] animate-float-slow" style={{ animationDelay: '1.5s' }}>
+                  <img src="/Minchi_Logo.png" alt="" className="h-5 w-5 object-contain" aria-hidden="true" />
+                  MinchiHQ
+                </div>
+              </div>
+            </Reveal>
+
+            <div className="max-w-2xl lg:col-start-1 lg:row-start-2">
               <Reveal delay={3}>
                 <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
                   {[
-                    { number: '01', title: 'Upload Documents', body: 'Share invoices, receipts, statements and other business documents.' },
+                    { number: '01', title: 'Collect Documents', body: 'Share invoices, receipts, statements and other business documents.' },
                     { number: '02', title: 'Check Accounts', body: 'Stay informed about your accounts and financial position.' },
                     { number: '03', title: 'Explore Insights', body: 'Understand performance, trends and opportunities.' },
                     { number: '04', title: 'Ask Minchi', body: 'Get meaningful answers about your business.' },
@@ -201,33 +231,6 @@ export default function Home() {
                 <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-navy-400">Upload. Check. Explore. Ask.</p>
               </Reveal>
             </div>
-
-            <Reveal delay={2}>
-              <div className="relative mx-auto mt-4 min-h-[430px] w-full max-w-[680px] sm:min-h-[520px] lg:mt-0 lg:min-h-[600px]">
-                <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden />
-                <div className="absolute right-[8%] top-[7%] rounded-full border border-navy-100 bg-white/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-500 shadow-[0_12px_28px_-18px_rgba(21,22,42,0.35)] backdrop-blur sm:right-[10%] animate-float-slow">
-                  Your business, at a glance
-                </div>
-                <img
-                  src="/Minchi_Business_Dashboard_Overview.png"
-                  alt="MinchiHQ business dashboard on a tablet"
-                  width="1280"
-                  height="922"
-                  className="absolute left-0 top-[13%] w-[96%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.18)]"
-                />
-                <img
-                  src="/Kasun’s_Business_Performance_Dashboard.png"
-                  alt="MinchiHQ business performance dashboard on a mobile phone"
-                  width="768"
-                  height="1536"
-                  className="absolute bottom-0 right-[2%] z-10 w-[34%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.28)] transition-transform duration-700 hover:rotate-1 animate-float-medium"
-                />
-                <div className="absolute bottom-[3%] left-[7%] z-20 inline-flex items-center gap-2 rounded-full bg-navy-800 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_16px_30px_-16px_rgba(21,22,42,0.55)] animate-float-slow" style={{ animationDelay: '1.5s' }}>
-                  <img src="/Minchi_Logo.png" alt="" className="h-5 w-5 object-contain" aria-hidden="true" />
-                  MinchiHQ
-                </div>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>

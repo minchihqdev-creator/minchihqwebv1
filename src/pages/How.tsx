@@ -253,6 +253,27 @@ export default function How() {
         title={<>One ecosystem. One journey. Twelve businesses.</>}
         subtitle="Follow the story of three joint-venture owners across the world and see how the whole Minchi ecosystem — people, apps, professionals, AI and connected business systems — works for them, step by step."
         cta={{ label: 'Start Your Own Journey', to: '/contact' }}
+        belowCta={
+          <Reveal delay={3}>
+            <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
+              {[
+                { number: '01', title: 'Upload Documents', body: 'Share invoices, receipts, statements and other business documents.' },
+                { number: '02', title: 'Check Accounts', body: 'Stay informed about your accounts and financial position.' },
+                { number: '03', title: 'Explore Insights', body: 'Understand performance, trends and opportunities.' },
+                { number: '04', title: 'Ask Minchi', body: 'Get meaningful answers about your business.' },
+              ].map((action) => (
+                <div key={action.number} className="rounded-2xl border border-navy-100 bg-white/75 px-4 py-4 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-orange/30 hover:shadow-[0_14px_32px_-20px_rgba(21,22,42,0.3)]">
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-xs font-bold text-brand-orange">{action.number}</span>
+                    <h2 className="text-sm font-semibold text-navy-800">{action.title}</h2>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-navy-500">{action.body}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-navy-400">Upload. Check. Explore. Ask.</p>
+          </Reveal>
+        }
       >
         <Reveal delay={4}>
           <div className="mt-0 max-w-none">

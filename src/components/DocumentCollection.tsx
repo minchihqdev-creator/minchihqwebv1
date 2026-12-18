@@ -54,7 +54,7 @@ function CaptureVisual() {
   return (
     <div className="relative h-48 overflow-hidden rounded-2xl bg-navy-50/80 p-5" aria-hidden="true">
       <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand-yellow/20 blur-2xl" />
-      <div className="absolute bottom-4 left-6 h-36 w-24 rotate-[-7deg] rounded-[1.35rem] border-[5px] border-navy-800 bg-white shadow-[0_18px_30px_-18px_rgba(21,22,42,0.45)]">
+      <div className="absolute bottom-4 left-6 h-36 w-24 rotate-[-7deg] rounded-[1.35rem] border-[5px] border-navy-800 bg-white shadow-[0_18px_30px_-18px_rgba(21,22,42,0.45)] animate-float-slow">
         <div className="mx-auto mt-2 h-1 w-8 rounded-full bg-navy-200" />
         <div className="mx-3 mt-4 flex h-20 items-center justify-center rounded-lg bg-navy-50">
           <div className="relative h-12 w-10 rounded border border-navy-300 bg-white">
@@ -68,10 +68,10 @@ function CaptureVisual() {
           <Camera className="h-4 w-4 text-brand-orange" />
         </div>
       </div>
-      <div className="absolute bottom-7 left-28 h-14 w-14 rounded-full border border-brand-orange/30 bg-white/90 p-3 shadow-[0_12px_24px_-16px_rgba(21,22,42,0.35)]">
+      <div className="absolute bottom-7 left-28 h-14 w-14 rounded-full border border-brand-orange/30 bg-white/90 p-3 shadow-[0_12px_24px_-16px_rgba(21,22,42,0.35)] animate-float-medium">
         <ScanLine className="h-full w-full text-brand-orange" />
       </div>
-      <div className="absolute right-5 top-8 rounded-full border border-white bg-white px-3 py-2 text-[10px] font-semibold text-navy-600 shadow-[0_12px_24px_-16px_rgba(21,22,42,0.35)]">
+      <div className="absolute right-5 top-8 rounded-full border border-white bg-white px-3 py-2 text-[10px] font-semibold text-navy-600 shadow-[0_12px_24px_-16px_rgba(21,22,42,0.35)] animate-float-slow">
         Ready to capture
       </div>
     </div>
@@ -82,7 +82,7 @@ function UploadVisual() {
   return (
     <div className="relative h-48 overflow-hidden rounded-2xl bg-navy-50/80 p-5" aria-hidden="true">
       <div className="flex h-full flex-col justify-center rounded-xl border border-dashed border-navy-200 bg-white/80 px-5">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-brand-orange/10">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-brand-orange/10 animate-float-slow">
           <FileUp className="h-5 w-5 text-brand-orange" />
         </div>
         <p className="mt-3 text-center text-xs font-semibold text-navy-700">Drop documents here</p>
@@ -120,7 +120,8 @@ function ApiVisual() {
         </div>
         <div className="relative flex flex-1 items-center justify-center">
           <span className="absolute left-0 right-0 h-px bg-gradient-to-r from-brand-orange/20 via-brand-orange to-brand-yellow/20" />
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-[0_10px_26px_-12px_rgba(255,203,1,0.8)]">
+          <span className="absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-brand-yellow animate-travel-x" aria-hidden="true" />
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-[0_10px_26px_-12px_rgba(255,203,1,0.8)] animate-float-slow">
             <img src="/Minchi_Logo.png" alt="" className="h-6 w-6 object-contain" />
           </span>
         </div>
@@ -159,13 +160,13 @@ function ReceiveVisual() {
 
           <div className="relative flex min-h-36 items-center justify-center">
             <span className="absolute left-0 right-0 top-1/2 h-px bg-gradient-to-r from-brand-orange/20 via-brand-orange to-brand-yellow/20" />
-            <div className="relative w-full max-w-[220px] rounded-2xl border border-brand-orange/40 bg-white p-4 shadow-[0_18px_40px_-20px_rgba(255,92,26,0.65)]">
+            <div className="relative w-full max-w-[220px] rounded-2xl border border-brand-orange/40 bg-white p-4 shadow-[0_18px_40px_-20px_rgba(255,92,26,0.65)] animate-float-medium">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-navy-800">
                   <img src="/Minchi_Logo.png" alt="" className="h-5 w-5 object-contain" />
                 </span>
                 <span className="text-xs font-bold text-navy-800">MinchiHQ</span>
-                <span className="ml-auto rounded-full bg-brand-orange/10 px-2 py-1 text-[9px] font-semibold text-brand-orange">Receive</span>
+                <span className="ml-auto rounded-full bg-brand-orange/10 px-2 py-1 text-[9px] font-semibold text-brand-orange animate-pulse-soft">Receive</span>
               </div>
               <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-navy-400">Your Minchi ID</p>
               <p className="mt-1 font-display text-sm font-bold text-navy-800">your-business-id</p>
@@ -181,7 +182,7 @@ function ReceiveVisual() {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-yellow/15">
                 <FileText className="h-4 w-4 text-brand-yellow" />
               </div>
-              <span className="text-[10px] font-semibold text-emerald-300">Delivered</span>
+              <span className="text-[10px] font-semibold text-emerald-300 animate-pulse-soft">Delivered</span>
             </div>
             <p className="mt-4 text-sm font-semibold text-white">Your Records</p>
             <p className="mt-1 text-xs leading-relaxed text-navy-300">Documents arrive in your MinchiHQ Records.</p>

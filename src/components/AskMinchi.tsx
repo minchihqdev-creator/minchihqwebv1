@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Send } from 'lucide-react';
 import Reveal from './Reveal';
 import useInView from '../lib/useInView';
+import useReplayCycle from '../lib/useReplayCycle';
 
 const suggested = [
   'How is my business performing this month?',
@@ -16,14 +16,7 @@ const REPLAY_MS = 6000;
 
 function ChatVisual() {
   const { ref, inView } = useInView<HTMLDivElement>(0.25);
-  const [cycle, setCycle] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => setCycle((c) => c + 1), REPLAY_MS);
-    return () => clearInterval(id);
-  }, [inView]);
+  const cycle = useReplayCycle(inView, REPLAY_MS);
 
   return (
     <div

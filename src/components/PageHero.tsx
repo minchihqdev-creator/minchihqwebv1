@@ -9,9 +9,10 @@ interface PageHeroProps {
   subtitle: string;
   cta?: { label: string; to: string };
   children?: ReactNode;
+  belowCta?: ReactNode;
 }
 
-export default function PageHero({ eyebrow, title, subtitle, cta, children }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, subtitle, cta, children, belowCta }: PageHeroProps) {
   return (
     <section className="relative pt-32 lg:pt-44 pb-16 lg:pb-24 overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-60" aria-hidden />
@@ -44,6 +45,7 @@ export default function PageHero({ eyebrow, title, subtitle, cta, children }: Pa
                 </Link>
               </Reveal>
             )}
+            {belowCta}
           </div>
           {children && <div className="lg:pl-4">{children}</div>}
         </div>

@@ -10,6 +10,9 @@ import {
   Wallet,
 } from 'lucide-react';
 import Reveal from './Reveal';
+import useInView from '../lib/useInView';
+import useCountUp from '../lib/useCountUp';
+import useReplayCycle from '../lib/useReplayCycle';
 
 type Account = {
   icon: typeof Wallet;
@@ -37,18 +40,27 @@ const outflow = [
   { label: 'Main Safe to Manager Wallet', amount: 'LKR 5,000' },
 ];
 
+const REPLAY_MS = 8000;
+
 function AccountsVisual() {
+  const { ref, inView } = useInView<HTMLDivElement>(0.25);
+  const cycle = useReplayCycle(inView, REPLAY_MS);
+  const total = useCountUp(628000, inView);
+
   return (
-    <div className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]">
+    <div
+      ref={ref}
+      className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]"
+    >
       <div className="absolute inset-0 grid-bg-navy opacity-30 rounded-3xl" aria-hidden />
-      <div className="relative">
+      <div className="relative" key={cycle}>
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">
               Accounts · illustrative
             </p>
-            <p className="mt-3 font-display text-3xl font-bold tracking-tightest text-white">
-              LKR 628,000
+            <p className="mt-3 font-display text-3xl font-bold tracking-tightest text-white tabular-nums">
+              LKR {total.toLocaleString('en-US')}
             </p>
             <p className="mt-1 text-xs text-navy-300">Total held across your business</p>
           </div>
@@ -91,7 +103,7 @@ function AccountsVisual() {
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+          <div className={`rounded-2xl bg-white/[0.04] border border-white/10 p-4 ${inView ? 'animate-chat-in' : 'opacity-0'}`}>
             <div className="flex items-center gap-2">
               <ArrowDownLeft className="h-3.5 w-3.5 text-brand-yellow" />
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
@@ -107,7 +119,7 @@ function AccountsVisual() {
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+          <div className={`rounded-2xl bg-white/[0.04] border border-white/10 p-4 ${inView ? 'animate-chat-in' : 'opacity-0'}`} style={{ animationDelay: '250ms' }}>
             <div className="flex items-center gap-2">
               <ArrowUpRight className="h-3.5 w-3.5 text-navy-100" />
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
