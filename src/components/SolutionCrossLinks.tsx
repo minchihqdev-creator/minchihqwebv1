@@ -21,7 +21,7 @@ const items = [
     dark: false,
   },
   {
-    to: '/solutions/apis',
+    to: '/apis',
     name: 'Minchi APIs',
     desc: 'Connect external business systems and bring information into MinchiHQ.',
     dark: false,

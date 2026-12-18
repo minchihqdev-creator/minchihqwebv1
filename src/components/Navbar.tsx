@@ -7,7 +7,7 @@ const solutions = [
   { label: 'Minchi Apps', to: '/apps', icon: LayoutGrid, desc: 'You manage your business' },
   { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'We manage your information' },
   { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Ask your business. Get answers.' },
-  { label: 'Minchi APIs', to: '/solutions/apis', icon: Link2, desc: 'Connect your business systems' },
+  { label: 'Minchi APIs', to: '/apis', icon: Link2, desc: 'Connect your business systems' },
   { label: 'Minchi Pro', to: '/pro', icon: BadgeCheck, desc: 'Professionals, connected' },
 ];
 
@@ -180,7 +180,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isSolutionsActive = ['/apps', '/business', '/ai', '/solutions/apis', '/pro'].some((p) =>
+  const isSolutionsActive = ['/apps', '/business', '/ai', '/apis', '/pro'].some((p) =>
     location.pathname.startsWith(p)
   );
 

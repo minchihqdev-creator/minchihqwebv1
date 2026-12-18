@@ -31,8 +31,8 @@ export default function App() {
             <Route path="/business" element={<Business />} />
             <Route path="/pro" element={<Pro />} />
             <Route path="/ai" element={<AI />} />
-            <Route path="/solutions/apis" element={<Apis />} />
-            <Route path="/iot" element={<Navigate to="/solutions/apis" replace />} />
+            <Route path="/apis" element={<Apis />} />
+            <Route path="/iot" element={<Navigate to="/apis" replace />} />
             <Route path="/how" element={<Navigate to="/how-it-works" replace />} />
             <Route path="/how-it-works" element={<How />} />
             <Route path="/about" element={<About />} />

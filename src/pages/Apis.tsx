@@ -44,17 +44,17 @@ export default function Apis() {
       <Seo
         title="Minchi APIs | Connect Your Business Systems with MinchiHQ"
         description="Connect external business systems, applications and platforms with MinchiHQ. Bring business information together in one central headquarters."
-        path="/solutions/apis"
+        path="/apis"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
             'Minchi APIs | Connect Your Business Systems with MinchiHQ',
-            '/solutions/apis',
+            '/apis',
             'Connect external business systems, applications and platforms with MinchiHQ. Bring business information together in one central headquarters.'
           ),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'Minchi APIs', path: '/solutions/apis' },
+            { name: 'Minchi APIs', path: '/apis' },
           ]),
         ]}
       />

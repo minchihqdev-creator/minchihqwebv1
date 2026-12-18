@@ -5,6 +5,8 @@ import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import DocumentCollection from '../components/DocumentCollection';
 import CheckAccounts from '../components/CheckAccounts';
+import ExploreInsights from '../components/ExploreInsights';
+import AskMinchi from '../components/AskMinchi';
 import { PartnershipScene } from '../components/SceneIllustrations';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
@@ -38,7 +40,7 @@ const pillars = [
     dark: false,
   },
   {
-    to: '/solutions/apis',
+    to: '/apis',
     badge: 'Minchi APIs',
     title: 'Your business systems, connected.',
     body: 'Enterprise connectivity that brings information and documents from external systems, applications and platforms into your MinchiHQ headquarters.',
@@ -203,7 +205,7 @@ export default function Home() {
             <Reveal delay={2}>
               <div className="relative mx-auto mt-4 min-h-[430px] w-full max-w-[680px] sm:min-h-[520px] lg:mt-0 lg:min-h-[600px]">
                 <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden />
-                <div className="absolute right-[8%] top-[7%] rounded-full border border-navy-100 bg-white/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-500 shadow-[0_12px_28px_-18px_rgba(21,22,42,0.35)] backdrop-blur sm:right-[10%]">
+                <div className="absolute right-[8%] top-[7%] rounded-full border border-navy-100 bg-white/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-500 shadow-[0_12px_28px_-18px_rgba(21,22,42,0.35)] backdrop-blur sm:right-[10%] animate-float-slow">
                   Your business, at a glance
                 </div>
                 <img
@@ -218,9 +220,9 @@ export default function Home() {
                   alt="MinchiHQ business performance dashboard on a mobile phone"
                   width="768"
                   height="1536"
-                  className="absolute bottom-0 right-[2%] z-10 w-[34%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.28)] transition-transform duration-700 hover:rotate-1"
+                  className="absolute bottom-0 right-[2%] z-10 w-[34%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.28)] transition-transform duration-700 hover:rotate-1 animate-float-medium"
                 />
-                <div className="absolute bottom-[3%] left-[7%] z-20 inline-flex items-center gap-2 rounded-full bg-navy-800 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_16px_30px_-16px_rgba(21,22,42,0.55)]">
+                <div className="absolute bottom-[3%] left-[7%] z-20 inline-flex items-center gap-2 rounded-full bg-navy-800 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_16px_30px_-16px_rgba(21,22,42,0.55)] animate-float-slow" style={{ animationDelay: '1.5s' }}>
                   <img src="/Minchi_Logo.png" alt="" className="h-5 w-5 object-contain" aria-hidden="true" />
                   MinchiHQ
                 </div>
@@ -234,6 +236,12 @@ export default function Home() {
 
       {/* ===== Check Accounts ===== */}
       <CheckAccounts />
+
+      {/* ===== Explore Insights ===== */}
+      <ExploreInsights />
+
+      {/* ===== Ask Minchi ===== */}
+      <AskMinchi />
 
       {/* ===== Trusted by growing businesses ===== */}
       <section className="relative pb-20 lg:pb-28">

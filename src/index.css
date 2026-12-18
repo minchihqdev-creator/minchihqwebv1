@@ -84,6 +84,24 @@
   .reveal { opacity: 1; transform: none; }
 }
 
+/* Animated chart bars (grow from 0 to their --bar-h height) */
+.anim-bar {
+  height: 0;
+  animation: grow-bar 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes grow-bar {
+  to { height: var(--bar-h); }
+}
+
+/* Animated progress bars (fill from 0 to --bar-w width) */
+.fill-x {
+  width: 0;
+  animation: fill-x 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fill-x {
+  to { width: var(--bar-w); }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #f4f5f8; }
