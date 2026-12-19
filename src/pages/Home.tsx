@@ -172,14 +172,14 @@ export default function Home() {
                   Your business, at a glance
                 </div>
                 <img
-                  src="/Minchi_Business_Dashboard_Overview.png"
+                  src="/MinchiHQ Business Co-Pilot Dashboard.png"
                   alt="MinchiHQ business dashboard on a tablet"
                   width="1280"
                   height="922"
                   className="absolute left-0 top-[13%] w-[96%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.18)]"
                 />
                 <img
-                  src="/Kasun’s_Business_Performance_Dashboard.png"
+                  src="/MinchiHQ Ask Minchi App Interface.png"
                   alt="MinchiHQ business performance dashboard on a mobile phone"
                   width="768"
                   height="1536"
